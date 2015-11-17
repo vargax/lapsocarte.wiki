@@ -1,4 +1,4 @@
-1. Architecture:
+1. [Architecture](Architecture.md):
   1. Controllers and Events:
     1. Main Controllers
     1. Sub Controllers
