@@ -21,3 +21,6 @@ By design the database is in *third normal form* for dimensions, data and geomet
 Driver are the bridge between data sources and the data structure *LapsoCarte* relies on. *LapsoCarte* uses a data level integration strategy to deal with different data sources.
 
 Drivers are essentially a set of parsers and bash scripts who systematically take a given data output and populate the *LapsoCarte's* data structure. Most drivers are problem specific implementations and are strongly linked with the source system output.
+
+## Acknowledgments
+*LapsoCarte* was developed within the scientific cooperation between [Universidad de los Andes](http://uniandes.edu.co) and [Université Nice Sophia Antipolis](http://unice.fr) under the TOMSA / ECOS Nord project. The [IMAGINE Research Group](https://imagine.uniandes.edu.co/), [ESPACE Laboratory](http://umrespace.unice.fr/) and [i3S Laboratory](http://www.i3s.unice.fr/) participated in the project.

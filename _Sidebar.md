@@ -14,9 +14,15 @@
     1. Run time INSTANCE object
     1. Data Keys and Socketio Constants
 1. **[Development Cycle](Development-Cycle)**
+  1. *General Code Patterns*
+    1. EAFP
+    1. Singletons
+    1. Reusable Code
   1. *Controllers Specialization*
   1. *Refactoring*
   1. *Libraries, Tools and Dependencies*
+    1. Integration / Open Source
+    1. Delegation / Reinventing the wheel
 1. **[Usage Cycle](Usage-Cycle)**
   1. *Data Sources*
   1. *Driver Implementation*
@@ -28,6 +34,7 @@
   1. *MARS*
 1. **[Known Limitations](Known-Limitations)**
 1. **[Future Work](Future-Work)**
+  1. *Security*
   1. *MEDET*
   1. *Logger*
   1. *Real Time Collaboration*
