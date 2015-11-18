@@ -14,6 +14,7 @@ The front-end provides an intuitive interface to explore data through a slider f
 The back-end retrieves data and compute descriptive statistics from a Postgres database. The server logic depends on a given database structure of two tables:
  - **Main data table**: This table has five columns, one for each dimension plus the data itself. The primary key is compound key of the four dimensions.
  - **Geometries table**: This table is used to normalize the geometries data.
+
 By design the database is in *third normal form* for data and dimensions. Normalization is enforced on geometries' features but not necessarily on geometries' properties.
 
 ## Drivers
