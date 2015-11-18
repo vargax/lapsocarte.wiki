@@ -1,4 +1,3 @@
-# LapsoCarte
 **LapsoCarte** is a web platform to visualize and interact with temporal and spatial referenced data. It is build over a simple data storage structure which enable a flexible and problem agnostic representation.
 
 ## Dimensions
