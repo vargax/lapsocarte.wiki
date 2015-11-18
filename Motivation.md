@@ -1,0 +1,3 @@
+A common characteristic in urban planning modeling is its temporal-spatial dimension. Researches of multiple disciplines use different approaches and tools to build and run its models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages, like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic.
+
+Model's results exploration is often a time-consuming task for the analyst or is limited by the visualizations provided by the tool. It is common to find a grow number of model-specific visualizations sharing the same *time juxtaposing* representations for temporal-spatial data.
