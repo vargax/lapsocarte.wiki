@@ -17,3 +17,4 @@ The back-end retrieves data and compute descriptive statistics from a Postgres d
 By design the database is in *third normal form* for data and dimensions. Normalization is enforced on geometries' features but not necessarily on geometries' properties.
 
 ## Drivers
+*LapsoCarte* relies on a given data structure. To support
