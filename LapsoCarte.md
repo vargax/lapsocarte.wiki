@@ -1,7 +1,7 @@
 # Introduction
 A common characteristic in urban planning modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to build and run different kinds of models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic among others.
 
-Model's results visualization often requires a manual data export and transformation process or is limited by the visualizations provided by the used tools. It is common to find a grow number of model-specific visualizations sharing the same *time juxtaposing* ([Bach et al. 2014](https://hal.inria.fr/hal-01006140)) representation for temporal-spatial data.
+Model's results visualization often requires a manual data export and transformation process or is limited by the visualizations provided by the used tools. It is common to find a grow number of model-specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data.
 
 ## Background
 [Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application process the data of routes and frequencies published by the *Great Britain Transport Authority* and represents it in an interactive web application, with a map in the center for the *spatial dimension* and two sliders in the top for the *temporal dimension*. The application provides specific filters for the represented data and a plot view in the bottom:
