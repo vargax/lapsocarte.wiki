@@ -4,7 +4,7 @@
 1. **[Data Model](LapsoCarte#dimensions)**
   1. Server side data model
   1. Client side data model
-  1. Drivers*
+  1. Drivers
 1. **[Architecture](LapsoCarte#architecture)**
   1. Controllers and Events
     1. Main Controllers
