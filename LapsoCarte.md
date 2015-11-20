@@ -6,7 +6,7 @@ Model's results visualization often requires a manual data export and transforma
 Since the nature of the results and its expected representation is essentially the same across models, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for results' basic analysis and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the results visualization.
 
 ## Background
-[Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application process the data of routes and frequencies published by the *Great Britain Transport Authority* and represents it in an interactive web application, with a map in the center for the *spatial dimension* and two sliders in the top for the *temporal dimension*. The application provides filters for the represented data and a plot view in the bottom:
+[Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application process the data of routes and frequencies published by the *Great Britain Transport Authority* and represents it in an interactive web application, with a map in the center for the *spatial dimension* and two sliders on top for the *temporal dimension*. The application provides filters for the represented data and a plot view in the bottom:
 
 |![berenjkoub_et_al_2015](images/berenjkoub_et_al_2015.png)|
 |:-:|
