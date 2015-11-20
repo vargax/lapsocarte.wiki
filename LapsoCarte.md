@@ -1,0 +1,50 @@
+# Abstract
+
+# Introduction
+A common characteristic in urban planning modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to build and run different kinds of models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages, like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic.
+
+Model's results visualization often requires a manual data export and transformation process or is limited by the visualizations provided by the used tools. It is common to find a grow number of model-specific visualizations sharing the same *time juxtaposing* ([Bach et al. 2014](https://hal.inria.fr/hal-01006140)) representation for temporal-spatial data.
+
+## Background
+Berenjkoub et al. ([2014](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf)) proposed
+
+## Contribution
+Since the nature of the results and its expected representation is essentially the same across models, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for result's visualization and exploration. The web-based nature of *LapsoCarte* provides a ease the
+
+# Data Model
+## Server side data model
+## Client side data model
+## Drivers
+
+# Architecture
+## Controllers and Events
+### Main Controllers
+### Sub Controllers
+## Shared Global Objects
+### Compile time PROJECT object
+### Run time INSTANCE object
+### Data keys and Socketio Constants
+
+# Development Cycle
+## General Code Patterns
+### EAFP
+### Singletons
+### Reusable Code
+## Controllers Specialization
+## Refactoring
+## Libraries, Tool and Dependencies
+
+# Usage Cycle
+## Data Sources
+## Driver Implementation
+## Setup and Parametrization
+### The PROJECT object
+## Execution
+
+# Use Cases
+## Generic Schelling Model
+## MARS
+
+# Known Limitations
+
+# Future Work

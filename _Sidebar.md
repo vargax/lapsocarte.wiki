@@ -1,7 +1,6 @@
-1. **[Home](Home)**
-1. **[Motivation](Motivation)**
+1. **[Introduction](LapsoCarte)**
   1. *Background*
-1. **[Data Model](Data-Model)**
+1. **[Data Model](LapsoCarte/#Data-Model)**
   1. *Server side data model*
   1. *Client side data model*
   1. *Drivers*
