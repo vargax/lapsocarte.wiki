@@ -9,7 +9,7 @@ Model's results visualization often requires a manual data export and transforma
 Berenjkoub et al. ([2014](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf)) proposed
 
 ## Contribution
-Since the nature of the results and its expected representation is essentially the same across models, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for result's visualization and exploration. The web-based nature of *LapsoCarte* [provides](##Execution) a ease the
+Since the nature of the results and its expected representation is essentially the same across models, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for result's visualization and exploration. The web-based nature of *LapsoCarte* [provides](#use-cases) a ease the
 
 # Data Model
 ## Server side data model
