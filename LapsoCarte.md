@@ -1,15 +1,17 @@
 # Abstract
 
 # Introduction
-A common characteristic in urban planning modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to build and run different kinds of models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages, like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic.
+A common characteristic in urban planning modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to build and run different kinds of models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic among others.
 
 Model's results visualization often requires a manual data export and transformation process or is limited by the visualizations provided by the used tools. It is common to find a grow number of model-specific visualizations sharing the same *time juxtaposing* ([Bach et al. 2014](https://hal.inria.fr/hal-01006140)) representation for temporal-spatial data.
 
 ## Background
-Berenjkoub et al. ([2014](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf)) proposed
+[Berenjkoub et al. (2014)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf)) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application process the data of routes and frequencies published by the *Great Britain Transport Authority* and represents it in an interactive web application, with a map for the *spatial dimension* and two sliders for the *temporal dimension*:
+
+![Architecture](images/berenjkoub_et_al_2014.png)
 
 ## Contribution
-Since the nature of the results and its expected representation is essentially the same across models, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for result's visualization and exploration. The web-based nature of *LapsoCarte* provides a ease the
+Since the nature of the results and its expected representation is essentially the same across models, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for result's visualization and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the model results representation.
 
 # Data Model
 ## Server side data model
@@ -48,3 +50,7 @@ Since the nature of the results and its expected representation is essentially t
 # Known Limitations
 
 # Future Work
+
+# References
+- Benjamin Bach, Pierre Dragicevic, Daniel Archambault, Christophe Hurter, Sheelagh Carpendale. A Review of Temporal Data Visualizations Based on Space-Time Cube Operations. Eurographics Conference on Visualization, Jun 2014, Swansea, Wales, United Kingdom. 2014. [https://hal.inria.fr/hal-01006140]
+- Marzieh Berenjkoub, Harsha Nyshadham, Zhigang Deng, Guoning Chen. A Visual Analytic System for Longitudinal Transportation Data of Great Britain. Department of Computer Science, University of Houston, Jul 2015, Houston, Texas, United States of America. [http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf]
