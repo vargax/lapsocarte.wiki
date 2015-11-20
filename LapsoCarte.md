@@ -47,7 +47,10 @@ In the front-end data exploration follows an hierarchical structure: *How*, *Wha
 *Data* are sent by the server in the aforementioned hierarchical structure. Once received the client builds a JavaScript map to efficiently browse data. For example to access the element in row 47245 of the server-side example data:
 
 ```javascript
-let data = dataMap.get('Nivel').get('Accesibilidad bus').get(0).get(1); // data = 28221
+let data = dataMap.get('Nivel')
+                  .get('Accesibilidad bus')
+                  .get(0)
+                  .get(1); // data = 28221
 ```
 
 *Geometries* are sent in an indexed JSON object. The index is the geometries' table primary key and the element is the geoJSON representation of the geometry. The client builds a JavaScript map for geometries' *features* and *properties*. This JS map is then used by the *Leaflet* controller to represent the spatial dimension in the map.
