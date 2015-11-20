@@ -36,14 +36,14 @@ The back-end relies un a given database structure of two tables:
 |:-:|
 | Server-side data model |
 
-By design the database is in *third normal form* for dimensions, data and geometries. Normalization is enforced on geometries' features but not necessarily on geometries' properties.
+By design the database is in *third normal form* for dimensions, data and geometries. Normalization is enforced on geometries' features but not on geometries' properties.
 
 |![db_example](images/db_example.png)|
 |:-:|
 | Server-side example data |
 
 ## Client side data model
-In the front-end data exploration follows an hierarchical structure: *How*, *What*, *When*, *Where*.
+In the front-end data exploration follows an hierarchical structure: *How*, *What*, *When*, *Where*. The client manages a
 
 ## Drivers
 
