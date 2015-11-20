@@ -8,9 +8,15 @@ Model's results visualization often requires a manual data export and transforma
 ## Background
 [Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application process the data of routes and frequencies published by the *Great Britain Transport Authority* and represents it in an interactive web application, with a map in the center for the *spatial dimension* and two sliders in the top for the *temporal dimension*. The application provides specific filters for the represented data and a plot view in the bottom:
 
-![Architecture](images/berenjkoub_et_al_2014.png)
-| Graphical User Interface (Berenjkoub et al. 2015) |
+|![berenjkoub_et_al_2015](images/berenjkoub_et_al_2015.png)|
 |:-:|
+| Graphical User Interface (Berenjkoub et al. 2015) |
+
+[Emberger, Pfaffenbichler y Riedl (2010)](http://dx.doi.org/10.4113/jom.2010.1079) developed a web representation for the results of the *Metropolitan Activity Relocation Simulator*. ANIMAP provides a set of maps to explore the spatial dimension and a slider to navigate in the temporal dimension. It uses a choropleth function to represent variables data in the maps and bar graphs to support data exploration. There is a data table with a filter to inspect granular data:
+
+|![emberger_pfaffenbichler_riedl_2010](images/emberger_pfaffenbichler_riedl_2010.png)|
+|:-:|
+| ANIMAP Interface (Emberger, Pfaffenbichler y Riedl 2010) |
 
 ## Contribution
 Since the nature of the results and its expected representation is essentially the same across models, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for result's visualization and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the model results representation.
