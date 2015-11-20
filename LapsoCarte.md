@@ -19,7 +19,7 @@ Model's results visualization often requires a manual data export and transforma
 ## Contribution
 Since the nature of the results and its expected representation is essentially the same across models, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for result's visualization and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the model results representation.
 
-# Data Model and Dimensions
+# Dimensions
 Data is stored, indexed, retrieved and explored in a generic four dimensional schema:
 
 - **How**: Main grouping level to differentiate between data types or alternatives. *Hows* are represented as strings.
