@@ -1,16 +1,16 @@
 # Introduction
-A common characteristic in urban planning modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to build and run different kinds of models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic among others.
+A common characteristic in urban planning modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to build and run various types of models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic among others.
 
-Model's results visualization often requires a manual data export and transformation process or is limited by the visualizations provided by the used tools. It is common to find a grow number of model-specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data.
+Model's results visualization often requires a manual data export and transformation process or is limited by the visualizations provided by the used tools. It is common to find a number of model-specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data.
 
 ## Background
-[Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application process the data of routes and frequencies published by the *Great Britain Transport Authority* and represents it in an interactive web application, with a map in the center for the *spatial dimension* and two sliders in the top for the *temporal dimension*. The application provides specific filters for the represented data and a plot view in the bottom:
+[Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application process the data of routes and frequencies published by the *Great Britain Transport Authority* and represents it in an interactive web application, with a map in the center for the *spatial dimension* and two sliders in the top for the *temporal dimension*. The application provides filters for the represented data and a plot view in the bottom:
 
 |![berenjkoub_et_al_2015](images/berenjkoub_et_al_2015.png)|
 |:-:|
 | Graphical User Interface (Berenjkoub et al. 2015) |
 
-[Emberger, Pfaffenbichler y Riedl (2010)](http://dx.doi.org/10.4113/jom.2010.1079) developed a web representation for the results of the *Metropolitan Activity Relocation Simulator*. ANIMAP provides a set of maps to explore the spatial dimension and a slider to navigate in the temporal dimension. It uses a choropleth function to represent variables data in the maps and bar graphs to support data exploration. There is a data table with a filter to inspect granular data:
+[Emberger, Pfaffenbichler y Riedl (2010)](http://dx.doi.org/10.4113/jom.2010.1079) developed a web representation for the results of the *Metropolitan Activity Relocation Simulator*. ANIMAP provides a set of maps to explore the spatial dimension and a slider to navigate in the temporal dimension. It uses a choropleth function to represent variables data in the maps and bar graphs to support data analysis. There is a data table with a filter to inspect granular data:
 
 |![emberger_pfaffenbichler_riedl_2010](images/emberger_pfaffenbichler_riedl_2010.png)|
 |:-:|
@@ -28,8 +28,23 @@ Data is stored, indexed, retrieved and explored in a generic four dimensional sc
 - **Where**: Spatial dimension. *Wheres* are geometries represented as points, lines, polylines or polygons.
 
 ## Server side data model
+The back-end relies un a given database structure of two tables:
+- **Main data table**: This table has five columns, one for each dimension plus the data itself. The primary key is a compound key of the four dimensions.
+- **Geometries table**: This table is used to normalize the geometries data. It has a primary key, a geometry and an arbitrary number of additional columns for geometry properties.
+
+|![server_data_model](images/server_data_model.png)|
+|:-:|
+| Server-side data model |
+
+By design the database is in *third normal form* for dimensions, data and geometries. Normalization is enforced on geometries' features but not necessarily on geometries' properties.
+
+|![db_example](images/db_example.png)|
+|:-:|
+| Server-side example data |
 
 ## Client side data model
+In the front-end data exploration follows an hierarchical structure: *How*, *What*, *When*, *Where*.
+
 ## Drivers
 
 # Architecture
