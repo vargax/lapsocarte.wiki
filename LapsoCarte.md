@@ -1,7 +1,7 @@
 # Introduction
 A common characteristic in urban planning modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to build and run various types of models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic among others.
 
-Model's results visualization often requires a manual data export and transformation process or is limited by the visualizations provided by the used tools. It is common to find a number of model-specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data.
+Model's results visualization process often requires to manually export and transform results' data. Otherwise the visualization is limited by the ones available in the given tool, if any. It is common to find a number of model-specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data.
 
 Since the nature of the results and its expected representation is essentially the same across models, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for results' basic analysis and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the results visualization.
 
@@ -53,7 +53,13 @@ let data = dataMap.get('Nivel')
                   .get(1); // data = 28221
 ```
 
-*Geometries* are sent in an indexed JSON object. The index is the geometries' table primary key and the element is the geoJSON representation of the geometry. The client builds a JavaScript map for geometries' *features* and *properties*. This JS map is then used by the *Leaflet* controller to represent the spatial dimension in the map.
+*Geometries* are sent in an indexed JSON object. The index is the geometries' table primary key and the element is the geoJSON representation of the geometry. The client builds a JavaScript map for geometries' *features* and *properties*:
+
+|![client_geometries_map](images/client_geometries_map.png)|
+|:-:|
+| Client-side geometries map |
+
+Each geometry only exists ones on client's *Leaflet Controller* and is its style which is updated
 
 ## Drivers
 
