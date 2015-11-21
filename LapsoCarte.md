@@ -1,7 +1,9 @@
 # Introduction
-A common characteristic in urban planning studying and modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to explore data and run various types of models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic among others.
+A common characteristic in urban planning studying and modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to explore historical data or build and run simulation models.
 
-Historical information or model's results visualization often requires to manually export and transform data. Otherwise the visualization is limited by the ones available in the given tool if any. It is common to find a grow number of data or model specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data.
+Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages and domain specific tools. Temporal-spatial information visualization often requires to manually export and transform data. Otherwise the visualization is limited by the ones available in the used tool if any.
+
+It is common to find a grow number of data specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data. Most visualizations relies on the target data schema, which makes them not usable in other contexts.
 
 Since the nature of the results and its expected representation is essentially the same, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for basic data analysis and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the visualization.
 
@@ -20,7 +22,13 @@ The examples bellow show different *time juxtaposing* visualizations for tempora
 |:-:|
 | ANIMAP Interface (Emberger, Pfaffenbichler y Riedl 2010) |
 
-[*Tableau*](http://www.tableau.com/) is a commercial data visualization tool for business intelligence. Bracco in his 2014 blog post *Mapping the City of Houston's Electricity Usage Over Time* in the *City of Houston* web site
+[*Tableau*](http://www.tableau.com/) is a commercial data visualization tool for business intelligence. Bracco in his [2014](http://performance.houstontx.gov/content/mapping-city-houstons-electricity-usage-over-time) blog post *Mapping the City of Houston's Electricity Usage Over Time* in the *City of Houston* web site presents a *Tableau* based data exploration tool. The visualization has a slider on top to navigate in the temporal dimension and a map in the center to explore the spatial dimension. Data magnitudes are represented by the circles' radius and colors:
+
+|![bracco_2014](images/bracco_2014.png)|
+|:-:|
+| Tableau based visualization (Bracco 2014) |
+
+
 
 # Dimensions
 In *LapsoCarte* data is stored, indexed, retrieved and explored in a generic four dimensional schema:
@@ -103,4 +111,5 @@ Each geometry only exists ones on client's *Leaflet Controller* and its style is
 # References
 - Benjamin Bach, Pierre Dragicevic, Daniel Archambault, Christophe Hurter, Sheelagh Carpendale. A Review of Temporal Data Visualizations Based on Space-Time Cube Operations. Eurographics Conference on Visualization, Jun 2014, Swansea, Wales, United Kingdom. 2014. [https://hal.inria.fr/hal-01006140]
 - Marzieh Berenjkoub, Harsha Nyshadham, Zhigang Deng, Guoning Chen. A Visual Analytic System for Longitudinal Transportation Data of Great Britain. Department of Computer Science, University of Houston, Jul 2015, Houston, Texas, United States of America. [http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf]
-- Günter Emberger , Paul Pfaffenbichler & Leopold Riedl (2010) MARS meets ANIMAP: Interlinking the Model MARS with dynamic Internet Cartography, Journal of Maps, 6:1, 240-249, DOI: 10.4113/jom.2010.1079 [http://dx.doi.org/10.4113/jom.2010.1079]
+- Günter Emberger, Paul Pfaffenbichler & Leopold Riedl (2010) MARS meets ANIMAP: Interlinking the Model MARS with dynamic Internet Cartography, Journal of Maps, 6:1, 240-249, DOI: 10.4113/jom.2010.1079 [http://dx.doi.org/10.4113/jom.2010.1079]
+- Bracco, Frank. Bracco’s Posts: Mapping the City of Houston's Electricity Usage Over Time (blog). The City of Houston Official Site. [http://performance.houstontx.gov/content/mapping-city-houstons-electricity-usage-over-time].
