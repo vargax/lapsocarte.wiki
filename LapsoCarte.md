@@ -1,25 +1,29 @@
 # Introduction
-A common characteristic in urban planning modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to build and run various types of models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic among others.
+A common characteristic in urban planning studying and modeling is its temporal-spatial dimension. Researches of multiple disciplines use different tools and approaches to explore data and run various types of models. Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages like Python or Java, and domain specific tools like Vensim, NetLogo or AnyLogic among others.
 
-Model's results visualization process often requires to manually export and transform results' data. Otherwise the visualization is limited by the ones available in the given tool, if any. It is common to find a number of model-specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data.
+Historical information or model's results visualization often requires to manually export and transform data. Otherwise the visualization is limited by the ones available in the given tool if any. It is common to find a grow number of data or model specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data.
 
-Since the nature of the results and its expected representation is essentially the same across models, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for results' basic analysis and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the results visualization.
+Since the nature of the results and its expected representation is essentially the same, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for basic data analysis and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the visualization.
 
 ## Background
+The examples bellow show different *time juxtaposing* visualizations for temporal-spatial data.
+
 [Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application process the data of routes and frequencies published by the *Great Britain Transport Authority* and represents it in an interactive web application. A map in the center represents the *spatial dimension* and two sliders on top allows to navigate in the *temporal dimension*. The application provides filters for the represented data and a plot view in the bottom:
 
 |![berenjkoub_et_al_2015](images/berenjkoub_et_al_2015.png)|
 |:-:|
 | Graphical User Interface (Berenjkoub et al. 2015) |
 
-[Emberger, Pfaffenbichler y Riedl (2010)](http://dx.doi.org/10.4113/jom.2010.1079) developed a web representation for the results of the *Metropolitan Activity Relocation Simulator*. ANIMAP provides a set of maps to explore the spatial dimension and a slider to navigate in the temporal dimension. It uses a choropleth function to represent variables data in the maps and bar graphs to support data analysis. There is a data table with a filter to inspect granular data:
+[Emberger, Pfaffenbichler y Riedl (2010)](http://dx.doi.org/10.4113/jom.2010.1079) developed a web representation for the results of the *Metropolitan Activity Relocation Simulator*. ANIMAP provides a set of maps to explore the spatial dimension and a slider to navigate in the temporal dimension. It uses a choropleth function to represent variables data in the maps' polygons and graphs on bottom to support data analysis. There is a data table with a filter to inspect granular data:
 
 |![emberger_pfaffenbichler_riedl_2010](images/emberger_pfaffenbichler_riedl_2010.png)|
 |:-:|
 | ANIMAP Interface (Emberger, Pfaffenbichler y Riedl 2010) |
 
+[*Tableau*](http://www.tableau.com/) is a commercial data visualization tool for business intelligence. Bracco in his 2014 blog post *Mapping the City of Houston's Electricity Usage Over Time* in the *City of Houston* web site
+
 # Dimensions
-Data is stored, indexed, retrieved and explored in a generic four dimensional schema:
+In *LapsoCarte* data is stored, indexed, retrieved and explored in a generic four dimensional schema:
 
 - **How**: Main grouping level to differentiate between data types or alternatives. *Hows* are represented as strings.
 - **What**: Secondary grouping level to differentiate between data sets. *Whats* are represented as strings.
@@ -39,12 +43,12 @@ By design the database is in *third normal form* for dimensions, data and geomet
 
 |![db_example](images/db_example.png)|
 |:-:|
-| Server-side example data |
+| Server-side sample data |
 
 ## Client side data model
 In the front-end data exploration follows an hierarchical structure: *How*, *What*, *When*, *Where*. The first time an user loads *LapsoCarte* the client downloads all *data* and *geometries* in JSON format.
 
-*Data* are sent by the server in the aforementioned hierarchical structure. Once received the client builds a JavaScript map to efficiently browse data. For example to access the element in row 47245 of the server-side example data:
+*Data* are sent by the server in the aforementioned hierarchical structure. Once received the client builds a JavaScript map to efficiently browse data. For example to access the element in row 47245 of the server-side sample data:
 
 ```javascript
 let data = dataMap.get('Nivel')
@@ -59,7 +63,7 @@ let data = dataMap.get('Nivel')
 |:-:|
 | Client-side geometries map |
 
-Each geometry only exists ones on client's *Leaflet Controller* and is its style which is updated
+Each geometry only exists ones on client's *Leaflet Controller* and its style is updated on each dimension change.
 
 ## Drivers
 
