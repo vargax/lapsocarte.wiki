@@ -8,7 +8,7 @@ It is common to find a grow number of data specific visualizations sharing what 
 Since the nature of the results and its expected representation is essentially the same, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for basic temporal-spatial data analysis and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the visualization.
 
 ## Background
-[Emberger, Pfaffenbichler y Riedl (2010)](http://dx.doi.org/10.4113/jom.2010.1079) developed a web representation for the results of the *Metropolitan Activity Relocation Simulator*. ANIMAP provides a set of maps to explore the spatial dimension and a slider to navigate in the temporal dimension. It uses a choropleth function to represent variables data in the maps' polygons and graphs on bottom to support data analysis. There is a data table with a filter to inspect granular data:
+[Emberger, Pfaffenbichler y Riedl (2010)](http://dx.doi.org/10.4113/jom.2010.1079) developed a web representation for the results of the *Metropolitan Activity Relocation Simulator*. ANIMAP provides a set of maps to explore the spatial dimension and a slider to navigate in the temporal dimension. It uses a choropleth function to represent data magnitudes in the maps' polygons and graphs on bottom to support data analysis. There is a data table with a filter to inspect granular data:
 
 |![emberger_pfaffenbichler_riedl_2010](images/emberger_pfaffenbichler_riedl_2010.png)|
 |:-:|
@@ -20,7 +20,7 @@ Since the nature of the results and its expected representation is essentially t
 |:-:|
 | Graphical User Interface (Berenjkoub et al. 2015) |
 
-[*Tableau*](http://www.tableau.com/) is a commercial data visualization tool for business intelligence. Bracco in his [2014](http://performance.houstontx.gov/content/mapping-city-houstons-electricity-usage-over-time) blog post *Mapping the City of Houston's Electricity Usage Over Time* in the *City of Houston* web site presents a *Tableau* based data exploration tool. The visualization has a slider on top to navigate in the temporal dimension and a map in the center to explore the spatial dimension. Data magnitudes are represented by the circles' radius and colors:
+[*Tableau*](http://www.tableau.com/) is a commercial data visualization tool for business intelligence. Bracco presents a *Tableau* based data exploration tool in his [2014](http://performance.houstontx.gov/content/mapping-city-houstons-electricity-usage-over-time) blog post *Mapping the City of Houston's Electricity Usage Over Time*. The visualization has a slider on top to navigate in the temporal dimension and a map in the center to explore the spatial dimension. Data magnitudes are represented by the circles' radius and colors:
 
 |![bracco_2014](images/bracco_2014.png)|
 |:-:|
