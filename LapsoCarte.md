@@ -3,12 +3,16 @@ A common characteristic in urban planning studying and modeling is its temporal-
 
 Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages and domain specific tools. Temporal-spatial information visualization often requires to manually export and transform data. Otherwise the visualization is limited by the ones available in the used tool if any.
 
-It is common to find a grow number of data specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data. Most visualizations relies on the target data schema, which makes them not usable in other contexts.
+It is common to find a grow number of data specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data. Most visualizations relies on the target data schema, which makes them not reusable in other contexts.
 
-Since the nature of the results and its expected representation is essentially the same, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for basic data analysis and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the visualization.
+Since the nature of the results and its expected representation is essentially the same, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for basic temporal-spatial data analysis and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the visualization.
 
 ## Background
-The examples bellow show different *time juxtaposing* visualizations for temporal-spatial data.
+[Emberger, Pfaffenbichler y Riedl (2010)](http://dx.doi.org/10.4113/jom.2010.1079) developed a web representation for the results of the *Metropolitan Activity Relocation Simulator*. ANIMAP provides a set of maps to explore the spatial dimension and a slider to navigate in the temporal dimension. It uses a choropleth function to represent variables data in the maps' polygons and graphs on bottom to support data analysis. There is a data table with a filter to inspect granular data:
+
+|![emberger_pfaffenbichler_riedl_2010](images/emberger_pfaffenbichler_riedl_2010.png)|
+|:-:|
+| ANIMAP Interface (Emberger, Pfaffenbichler y Riedl 2010) |
 
 [Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application process the data of routes and frequencies published by the *Great Britain Transport Authority* and represents it in an interactive web application. A map in the center represents the *spatial dimension* and two sliders on top allows to navigate in the *temporal dimension*. The application provides filters for the represented data and a plot view in the bottom:
 
@@ -16,19 +20,17 @@ The examples bellow show different *time juxtaposing* visualizations for tempora
 |:-:|
 | Graphical User Interface (Berenjkoub et al. 2015) |
 
-[Emberger, Pfaffenbichler y Riedl (2010)](http://dx.doi.org/10.4113/jom.2010.1079) developed a web representation for the results of the *Metropolitan Activity Relocation Simulator*. ANIMAP provides a set of maps to explore the spatial dimension and a slider to navigate in the temporal dimension. It uses a choropleth function to represent variables data in the maps' polygons and graphs on bottom to support data analysis. There is a data table with a filter to inspect granular data:
-
-|![emberger_pfaffenbichler_riedl_2010](images/emberger_pfaffenbichler_riedl_2010.png)|
-|:-:|
-| ANIMAP Interface (Emberger, Pfaffenbichler y Riedl 2010) |
-
 [*Tableau*](http://www.tableau.com/) is a commercial data visualization tool for business intelligence. Bracco in his [2014](http://performance.houstontx.gov/content/mapping-city-houstons-electricity-usage-over-time) blog post *Mapping the City of Houston's Electricity Usage Over Time* in the *City of Houston* web site presents a *Tableau* based data exploration tool. The visualization has a slider on top to navigate in the temporal dimension and a map in the center to explore the spatial dimension. Data magnitudes are represented by the circles' radius and colors:
 
 |![bracco_2014](images/bracco_2014.png)|
 |:-:|
 | Tableau based visualization (Bracco 2014) |
 
+The [World Bank's Data Visualizer](http://povertydata.worldbank.org/MAPvisualizer/DVMap.html) tool features a choropleth map to explore the spatial dimension and an animated slider on bottom to navigate in the temporal dimension. The *Data Visualizer* is only available for a normalized poverty indicator:
 
+|![world_bank_data_visualizer](images/world_bank_data_visualizer.png)|
+|:-:|
+| World Bank data visualizer |
 
 # Dimensions
 In *LapsoCarte* data is stored, indexed, retrieved and explored in a generic four dimensional schema:
