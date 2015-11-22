@@ -1,12 +1,12 @@
-## Data Model:
+## Data Model
 
-### Server side data model:
+### Server side data model
 - Database schema, normalization, indexes and keys.
 - José Abásolo / Diana Benavides
 - ISIS2304: Sistemas Transaccionales
 - 201220
 
-### Client side data model:
+### Client side data model
 - Hashed Maps.
 - Camilo Jiménez
 - ISIS1206: Estructuras de Datos
@@ -18,7 +18,7 @@
 - ISIS1106: Lenguajes y Máquinas
 - 201120
 
-## Architecture Patterns:
+## Architecture Patterns
 - Mediator and blackboard patterns.
 - Darío Correal
 - ISIS2503: Arquitectura y Diseño de Software

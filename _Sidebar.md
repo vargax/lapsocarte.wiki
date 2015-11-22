@@ -7,9 +7,6 @@
 1. **[Architecture](LapsoCarte#architecture)**
   1. Controllers and Events
   1. Shared Global Objects
-    1. Compile time PROJECT object
-    1. Run time INSTANCE object
-    1. Data Keys and Constants
   1. Putting it all together
 1. **[Use Cases](LapsoCarte#use-cases)**
   1. Sample Dataset
