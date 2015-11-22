@@ -98,9 +98,15 @@ The mediator approach works well to synchronise events between modules, but coul
 ## Controllers and Events
 In *LapsoCarte* a controller is a piece of code responsible of handle a specific task. *MainControllers* are *mediators* while *SubControllers* are *modules*. Most *SubControllers* encapsulate the logic to drive a specific JavaScript library. However, when the task is complex enough, a *SubController* could act as a *mediator* between a group of child *controllers*. This structure generates an hierarchical *MainController* - *SubControllers* tree.
 
-Events trigger calls to controllers methods. Each controller have a number of *mc_* and *sc_* methods. *mc_* methods are called by *MainControllers* while *sc_* methods are called by *SubControllers*. Mediators sync actions between its *SubControllers* on each *mc_* or *sc_* method call.
+Events trigger calls to controllers' methods. Each controller have *mc_* and *sc_* methods. *mc_* methods are called by *MainControllers* while *sc_* methods are called by *SubControllers*. Mediators sync actions between its *SubControllers* on each *mc_* or *sc_* method call.
 
 ## Shared Global Objects
+There are certain objects that are constantly changing on events calls and are required for multiple controllers. Keep passing this objects back and forth between controllers and mediators could produce synchronization problems and memory leaks, besides an unnecessary overhead.
+
+This issues arise when a controller stores a reference to an object that could be change for another controller. The controller with the wrong reference not only misbehaves but also the object it is referring could not be destroyed by the garbage collector.
+
+To overcome this *LapsoCarte* uses a simplified *blackboard pattern* for compile-time constants and run-time objects. The objects are indexed using global constants, which allows them to be reached from any controller and eases code refactoring. Unlike standard *blackboard pattern* implementations, all the controllers accessing the global objects run in the same thread, so concurrency is not a problem.
+
 ### Compile time PROJECT object
 ### Run time INSTANCE object
 ### Data keys and Constants
