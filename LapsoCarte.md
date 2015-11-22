@@ -83,15 +83,19 @@ In a simple implementation a *driver* is a *parser* coupled with a *bash script*
 Most drivers are a problem specific implementations and are strongly linked with the source system output.
 
 # Architecture
-*LapsoCarte* architecture is based on what is know as the *[Mediator Pattern](http://addyosmani.com/resources/essentialjsdesignpatterns/book/#mediatorpatternjavascript)*:
+*LapsoCarte* architecture is based on a variation of the *[Mediator Pattern](http://addyosmani.com/resources/essentialjsdesignpatterns/book/#mediatorpatternjavascript)*:
 
 |![mediator_pattern](images/mediator_pattern.png)|
 |:-:|
-| Mediator Pattern example (Osmani 2014)|
+| Mediator Pattern example (Osmani 2011)|
 
- Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post emphasizes: *Notice how at no point do any of the modules __directly communicate__ with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control. It allows modules to broadcast or listen for messages without being concerned with the rest of the system. Messages can be handled by any number of modules at once. It is typically significantly more easy to add or remove features to systems which are loosely coupled like this.*
+ Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post emphasizes: *Notice how at no point do any of the modules __directly communicate__ with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control (...) It is typically significantly more easy to add or remove features to systems which are loosely coupled like this.*
+
+The mediator approach works well to synchronise events between modules, but could be needlessly complex to handle shared objects like the GUI current state, the dimensions-indexed JavaScript's map or some library specific objects. To overcome this *LapsoCarte* implements a global accessible and well-know indexed *PROJECT* and *INSTANCE* objects.
 
 ## Controllers and Events
+In *LapsoCarte* a controller is a piece of code responsible of handle a specific task. *Main Controllers* are *mediators* while *Sub Controllers* are *modules*. Most *Sub Controllers* encapsulate the logic to drive a specific JavaScript library. However, when the task is complex enough, a *Sub Controller* could act as a *mediator* between a group of child *controllers*. This structure generates an hierarchical *Main Controller* - *Sub Controller* tree.
+
 ### Main Controllers
 ### Sub Controllers
 ## Shared Global Objects
