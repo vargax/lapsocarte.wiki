@@ -80,7 +80,7 @@ Each geometry exists only ones on client's *Leaflet Controller* and its style is
 ## Drivers
 A *driver* is the bridge between data producers and the data structure *LapsoCarte* relies on. *Drivers* are essentially small applications who systematically take a given data input and populate the *dimensions* based data structure.
 
-In a simple implementation a *driver* is a *parser* coupled with a *bash script* which process a text file with a given structure. The *parser* reads the file and produces a SQL script with the dimensions based structure. The *bash* script automates the process of retrieve the information, run the parser and populate the database.
+In a simple implementation a *driver* is a *parser* coupled with a *bash script* which process a text file with a given structure. The *parser* reads the file and produces a SQL script who creates the dimensions based structure in a database. The *bash* script automates the process of retrieve the information, run the parser and populate the database.
 
 Most drivers are a problem specific implementations and are strongly linked with the source system output.
 
