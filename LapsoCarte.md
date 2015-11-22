@@ -108,12 +108,24 @@ Issues arise when a controller stores a reference to an object that can be chang
 To overcome this *LapsoCarte* uses a simplified *blackboard pattern* for compile-time constants and run-time objects. The objects are indexed using global constants, which allows them to be reached from any controller and eases code refactoring. Unlike standard *blackboard pattern* implementations, all the controllers accessing the global objects run in the same thread, so concurrency is not a problem.
 
 All the global constants and shared objects resides in the *Globals.js* file in the project root. This file exports three objects, used in both server and client code:
-- **The _PROJECT_ object**: This object defines all the project-specific variables used across all controllers. The *PROJECT* object acts as a single point of intervention to easy adjust *LapsoCarte* to different data sets. It is a *compile-time* object in the sense that it is defined *before* the application execution and its attributes do not change in run-time.
-- **The _INSTANCE_ object**: This is a run-time object stored inside the *PROJECT* object. The *INSTANCE* object is the "blackboard" who contains the objects and primitives that change on run-time.
-- Data keys object: This object define the keys used to save and retrieve the run-time objects stored in the *INSTANCE* object.
+- **The _PROJECT_ object**: This object defines all the project-specific variables used across all controllers. The *PROJECT* object acts as a single point of intervention to easy adjust *LapsoCarte* to different data sets. It is a *compile-time* object in the sense that it is defined *before* the application execution.
+- **The _INSTANCE_ object**: This is a run-time object stored inside the *PROJECT* object. The *INSTANCE* object is the *blackboard* who contains the references to the objects and primitives required by multiple controllers.
+- Data keys object: This object define the keys used to save and retrieve the elements in the *INSTANCE* object.
 - SOCKETio_CONSTANTS: This object contains the strings used by server and client *SocketioController* to identify the messages sent throw the socket.
 
 ## Putting it all together
+The next graph represents the prototype architecture:
+- **Controllers**:
+  - Red controllers are mediators.
+  - Blue controllers are modules.
+  - Green controllers provide support code used by multiples controllers.
+  - Aqua controllers are embedded modules whose code resides in its parent controller.
+- **Globals**:
+  - Yellow-border controllers access or update elements in the _PROJECT_ or _INSTANCE_ objects.
+
+|![arch](images/arch.png)|
+|:-:|
+| *LapsoCarte* prototype architecture |
 
 # Use Cases
 ## Sample Dataset
