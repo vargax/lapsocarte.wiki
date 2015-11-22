@@ -11,22 +11,6 @@
     1. Run time INSTANCE object
     1. Data Keys and Socketio Constants
   1. Prototype Architecture
-1. **[Development Cycle](LapsoCarte#development-cycle)**
-  1. General Code Patterns
-    1. EAFP
-    1. Singletons
-    1. Reusable Code
-  1. Controllers Specialization
-  1. Refactoring
-  1. Libraries, Tools and Dependencies
-    1. Integration / Open Source
-    1. Delegation / Reinventing the wheel
-1. **[Usage Cycle](LapsoCarte#usage-cycle)**
-  1. Data Sources
-  1. Driver Implementation
-  1. Setup and Parametrization
-    1. The PROJECT object
-  1. Execution
 1. **[Use Cases](LapsoCarte#use-cases)**
   1. Generic Schelling Model
   1. MARS

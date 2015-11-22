@@ -106,22 +106,6 @@ Events trigger calls to controllers methods. Each controller have a number of *m
 ### Data keys and Socketio Constants
 ## Prototype Architecture
 
-# Development Cycle
-## General Code Patterns
-### EAFP
-### Singletons
-### Reusable Code
-## Controllers Specialization
-## Refactoring
-## Libraries, Tool and Dependencies
-
-# Usage Cycle
-## Data Sources
-## Driver Implementation
-## Setup and Parametrization
-### The PROJECT object
-## Execution
-
 # Use Cases
 ## Generic Schelling Model
 ## MARS
