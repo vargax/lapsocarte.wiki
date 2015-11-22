@@ -1,20 +1,22 @@
 # Introduction
-A common characteristic in urban planning studying and modeling is the temporal-spatial nature of information. Researches of multiple disciplines use different tools and approaches to explore historical data or build and run simulation models.
+A common characteristic in urban planning and modeling is the temporal-spatial nature of information. Researches of multiple disciplines use different tools and approaches to explore historical data or build and run simulation models.
 
-Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages and domain specific tools. Temporal-spatial information visualization often requires to manually export and transform data. Otherwise the visualization is limited by the ones available in the used tool if any.
+Systems dynamics, cellular automata and agent based models are implemented in plain programming languages and domain specific tools. Temporal-spatial information visualization often requires to manually export and transform data. Otherwise the visualization is limited by the ones available in the used tool, if any.
 
-It is common to find a grow number of data specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial information. Most visualizations relies on the target data schema, which makes them not reusable in other contexts.
+It is common to find a grow number of data specific visualizations that use what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial information. Most visualizations rely on the target data schema, which makes them not reusable in other contexts.
 
-Since the nature of the results and its expected representation is essentially the same, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for basic temporal-spatial data analysis and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the visualization.
+Since the nature of the results and its expected representation is essentially the same, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable codebase for basic temporal-spatial data analysis and exploration. The web-based nature of *LapsoCarte* provides a platform-independent access to the visualization.
 
 ## Background
+The following are some  examples of time juxtaposing visualizations for temporal spatial data sets:
+
 [Emberger, Pfaffenbichler y Riedl (2010)](http://dx.doi.org/10.4113/jom.2010.1079) developed a web representation for the results of the *Metropolitan Activity Relocation Simulator*. ANIMAP provides a set of maps to explore the spatial dimension and a slider to navigate in the temporal dimension. It uses a choropleth function to represent data magnitudes in the maps' polygons and graphs on bottom to support data analysis. There is a data table with a filter to inspect granular data:
 
 |![emberger_pfaffenbichler_riedl_2010](images/emberger_pfaffenbichler_riedl_2010.png)|
 |:-:|
 | ANIMAP Interface (Emberger, Pfaffenbichler y Riedl 2010) |
 
-[Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application process the data of routes and frequencies published by the *Great Britain Transport Authority* and represents it in an interactive web application. A map in the center represents the *spatial dimension* and two sliders on top allows to navigate in the *temporal dimension*. The application provides filters for the represented data and a plot view in the bottom:
+[Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application processes the data of routes and frequencies published by the *Great Britain Transport Authority* and depicts it in an interactive web application. A map in the center represents the *spatial dimension* and two sliders on top  which allows to navigate in the *temporal dimension*. The application provides filters for the represented data and a plot view in the bottom:
 
 |![berenjkoub_et_al_2015](images/berenjkoub_et_al_2015.png)|
 |:-:|
@@ -26,7 +28,7 @@ Since the nature of the results and its expected representation is essentially t
 |:-:|
 | Tableau based visualization (Bracco 2014) |
 
-The [World Bank's Data Visualizer](http://povertydata.worldbank.org/MAPvisualizer/DVMap.html) tool features a choropleth map to explore the spatial dimension and an animated slider on bottom to navigate in the temporal dimension. The *Data Visualizer* is only available for a normalized poverty indicator:
+The [World Bank's Data Visualizer](http://povertydata.worldbank.org/MAPvisualizer/DVMap.html) tool features a choropleth map to explore the spatial dimension and an animated slider on bottom to navigate in the temporal dimension:
 
 |![world_bank_data_visualizer](images/world_bank_data_visualizer.png)|
 |:-:|
@@ -40,7 +42,7 @@ In *LapsoCarte* data is stored, indexed, retrieved and explored in a generic fou
 - **When**: Temporal dimension. *Whens* are enumerable and sortable elements, represented as integers.
 - **Where**: Spatial dimension. *Wheres* are geometries represented as points, lines, polylines or polygons.
 
-This data structure is inspired in the MEDET model proposed by Nemocon (2015) to explore temporal-spatial referenced information.
+This data structure is influenced by the MEDET model proposed by Nemocon (2015) to explore temporal-spatial referenced information.
 
 ## Server side data model
 The back-end relies on a given database structure of two tables:
@@ -51,22 +53,22 @@ The back-end relies on a given database structure of two tables:
 |:-:|
 | Server-side data model |
 
-By design the database is in *third normal form* for dimensions, data and geometries. Normalization is enforced on geometries' features but not on geometries' properties.
+By design, the database is in *third normal form* for dimensions, data and geometries. Normalization is enforced on geometries' features but not on geometries' properties.
 
 |![db_example](images/db_example.png)|
 |:-:|
 | Server-side sample data |
 
 ## Client side data model
-In the front-end data exploration follows an hierarchical structure: *How*, *What*, *When*, *Where*. The first time an user loads *LapsoCarte* the client downloads all *data* and *geometries* in JSON format.
+In the front-end data, exploration follows a hierarchical structure: *How*, *What*, *When*, *Where*. The first time a user loads *LapsoCarte* the client downloads all *data* and *geometries* in JSON format.
 
-*Data* are sent by the server in the aforementioned hierarchical structure. Once received the client builds a JavaScript map to efficiently browse data. For example to access the element in row 47245 of the server-side sample data:
+*Data* is sent by the server in the aforementioned hierarchical structure. Once received, the client builds a JavaScript map to efficiently browse data. For example to access the element in row 47245 of the server-side sample data:
 
 ```javascript
 let data = dataMap.get('Nivel')
-                  .get('Accesibilidad bus')
-                  .get(0)
-                  .get(1); // data = 28221
+                 .get('Accesibilidad bus')
+                 .get(0)
+                 .get(1); // data = 28221
 ```
 
 *Geometries* are sent in an indexed JSON object. The index is the geometries' table primary key and the element is the geoJSON representation of the geometry. The client builds a JavaScript map for geometries' *features* and *properties*:
@@ -75,14 +77,14 @@ let data = dataMap.get('Nivel')
 |:-:|
 | Client-side geometries map |
 
-Each geometry exists only ones on client's *Leaflet Controller* and its style is updated on each dimension change.
+Each geometry exists only once on the client's *Leaflet Controller* and its style is updated on each dimension change.
 
 ## Drivers
-A *driver* is the bridge between data producers and the data structure *LapsoCarte* relies on. *Drivers* are essentially small applications who systematically take a given data input and populate the *dimensions* based data structure.
+A *driver* is the bridge between data producers and *LapsoCarte’s* data schema. *Drivers* are essentially small applications who systematically take a given data input and populate the *dimensions* based data structure.
 
-In a simple implementation a *driver* is a *parser* coupled with a *bash script* which process a text file with a given structure. The *parser* reads the file and produces a SQL script who creates the dimensions based structure in a database. The *bash* script automates the process of retrieve the information, run the parser and populate the database.
+In a simple implementation, a *driver* is a *parser* coupled with a *bash script* which processes a text file with a given structure. The *parser* reads the file and produces a SQL script who creates the dimensions based structure in a database. The *bash* script automates the process of retrieving the information, running the parser and populating the database.
 
-Most drivers are a one-time problem specific implementation and are strongly linked with the source system output.
+Most drivers are a one-time problem-specific implementation and are strongly linked with the source system output.
 
 # Architecture
 *LapsoCarte* architecture is based on a variation of the *[Mediator Pattern](http://addyosmani.com/resources/essentialjsdesignpatterns/book/#mediatorpatternjavascript)*:
@@ -91,41 +93,41 @@ Most drivers are a one-time problem specific implementation and are strongly lin
 |:-:|
 | Mediator Pattern example (Osmani 2011)|
 
- Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post explains: *Notice how at no point do any of the modules __directly communicate__ with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control (...) It is typically significantly more easy to add or remove features to systems which are loosely coupled like this.*
+Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post explains: *Notice how at no point do any of the modules __directly communicate__ with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control (...) It is typically easier to add or remove features to systems which are loosely coupled like this.*
 
-The mediator approach works well to synchronise events between modules, but could be needlessly complex to handle shared objects like the GUI current state, the dimensions-indexed JavaScript's map or some library specific objects. To overcome this *LapsoCarte* implements a global accessible and well-know indexed *PROJECT* and *INSTANCE* objects.
+The mediator approach works well to synchronise events between modules. However, this could be needlessly complex to handle shared objects like the GUI current state, the dimensions-indexed JavaScript's map or some library specific objects. To overcome this, *LapsoCarte* implements a global accessible and well-known indexed *PROJECT* and *INSTANCE* objects.
 
 ## Controllers and Events
-In *LapsoCarte* a controller is a piece of code responsible of handle a specific task. *MainControllers* are *mediators* while *SubControllers* are *modules*. Most *SubControllers* encapsulate the logic to drive a specific JavaScript library. However, when the task is complex enough, a *SubController* could act as a *mediator* between a group of child *controllers*. This structure generates an hierarchical *MainController* - *SubControllers* tree.
+In *LapsoCarte* a controller is a piece of code responsible of handle a specific task. *MainControllers* are *mediators* while *SubControllers* are *modules*. Most *SubControllers* encapsulate the logic to drive a specific JavaScript library. However, when the task is complex enough, a *SubController* could act as a *mediator* between a group of child *controllers*. This structure generates a hierarchical *MainController* - *SubControllers* tree.
 
 Events trigger a call to controllers' methods. Each controller have *mc_* and *sc_* methods. *mc_* methods are called by *MainControllers* while *sc_* methods are called by *SubControllers*. Mediators sync actions between its *SubControllers* on each *mc_* or *sc_* method call.
 
 ## Shared Global Objects
-There are certain objects that are constantly changing on events calls and are required for multiple controllers. Keep passing this objects back and forth between controllers and mediators could produce synchronization problems and memory leaks, besides an unnecessary overhead.
+There are some objects, such as the current when, where and data set, that are constantly changing by user interaction and are required for multiple controllers. Passing these objects back and forth between controllers and mediators could produce synchronization problems and memory leaks, besides an unnecessary overhead.
 
-Issues arise when a controller stores a reference to an object that can be changed for another controller. The controller with the wrong reference not only misbehaves but also the old object it is referring to could not be destroyed by the garbage collector.
+Issues arise when a controller stores a reference to an object that is changed for another controller. The controller with the wrong reference not only misbehaves but also the old object can not be destroyed by the garbage collector.
 
-To overcome this *LapsoCarte* uses a simplified *blackboard pattern* for compile-time constants and run-time objects. The objects are indexed using global constants, which allows them to be reached from any controller and eases code refactoring. Unlike standard *blackboard pattern* implementations, all the controllers accessing the global objects run in the same thread, so concurrency is not a problem.
+To overcome this, *LapsoCarte* uses a simplified *blackboard pattern* for compile-time constants and run-time objects. The objects are indexed using global constants, which allows them to be reached from any controller and eases code refactoring. Unlike standard *blackboard pattern* implementations, all the controllers accessing the global objects run in the same thread, so concurrency is not a problem.
 
-All the global constants and shared objects resides in the *Globals.js* file in the project root. This file exports three objects, used in both server and client code:
-- **The _PROJECT_ object**: This object defines all the project-specific variables used across all controllers. The *PROJECT* object acts as a single point of intervention to easy adjust *LapsoCarte* to different data sets. It is a *compile-time* object in the sense that it is defined *before* the application execution.
-- **The _INSTANCE_ object**: This is a run-time object stored inside the *PROJECT* object. The *INSTANCE* object is the *blackboard* who contains the references to the objects and primitives required by multiple controllers.
-- Data keys object: This object define the keys used to save and retrieve the elements in the *INSTANCE* object.
-- SOCKETio_CONSTANTS: This object contains the strings used by server and client *SocketioController* to identify the messages sent throw the socket.
+All the global constants and shared objects reside in the *Globals.js* file in the project root. This file exports three objects used in both server and client code:
+- **The _PROJECT_ object**: This object defines all the project-specific variables used across all controllers. The *PROJECT* object acts as a single point of intervention to easily  adjust *LapsoCarte* to different data sets. It is a *compile-time* object in the sense that it is defined *before* the application execution.
+- **The _INSTANCE_ object**: This is a run-time object stored inside the *PROJECT* object. The *INSTANCE* object is the *blackboard* that contains the references to the objects used by multiple controllers.
+- Data keys object: This object defines the keys used to save and retrieve the elements in the *INSTANCE* object.
+- SOCKETIO_CONSTANTS: This object contains the strings used by server and client *SocketioController* to identify the messages sent through the socket.
 
 ## Putting it all together
-The next graph represents the prototype architecture:
+The color convention for the next graphs is:
 - **Controllers**:
-  - Red controllers are mediators.
-  - Blue controllers are modules.
-  - Green controllers provide support code used by multiples controllers.
-  - Aqua controllers are embedded modules whose code resides in its parent controller.
+ - Red controllers are mediators.
+ - Blue controllers are modules.
+ - Green controllers provide support code used by multiples controllers.
+ - Aqua controllers are embedded modules whose code resides in its parent controller.
 - **Globals**:
-  - Yellow-border controllers access or update elements in the _PROJECT_ or _INSTANCE_ objects.
+ - Yellow-border controllers access or update elements in the _PROJECT_ or _INSTANCE_ objects.
 
 |![arch](images/arch.png)|
 |:-:|
-| *LapsoCarte* prototype architecture |
+| *LapsoCarte* prototype's architecture |
 
 # Use Cases
 ## Sample Dataset
