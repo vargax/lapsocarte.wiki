@@ -103,12 +103,13 @@ Events trigger calls to controllers methods. Each controller have a number of *m
 ## Shared Global Objects
 ### Compile time PROJECT object
 ### Run time INSTANCE object
-### Data keys and Socketio Constants
-## Prototype Architecture
+### Data keys and Constants
+## Putting it all together
 
 # Use Cases
+## Sample Dataset
+## VENSIM MARS Simulation
 ## Generic Schelling Model
-## MARS
 
 # Known Limitations
 

@@ -9,11 +9,12 @@
   1. Shared Global Objects
     1. Compile time PROJECT object
     1. Run time INSTANCE object
-    1. Data Keys and Socketio Constants
-  1. Prototype Architecture
+    1. Data Keys and Constants
+  1. Putting it all together
 1. **[Use Cases](LapsoCarte#use-cases)**
+  1. Sample Dataset
+  1. VENSIM MARS Simulation
   1. Generic Schelling Model
-  1. MARS
 1. **[Known Limitations](LapsoCarte#known-limitations)**
 1. **[Future Work](LapsoCarte#future-work)**
   1. Security
