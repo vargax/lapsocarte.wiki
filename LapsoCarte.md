@@ -1,5 +1,5 @@
 # Introduction
-A common characteristic in urban planning and modeling is the temporal-spatial nature of information. Researches of multiple disciplines use different tools and approaches to explore historical data or build and run simulation models.
+A common characteristic in urban planning and modeling is the temporal-spatial nature of information. Researchers of multiple disciplines use different tools and approaches to explore historical data or build and run simulation models.
 
 Systems dynamics, cellular automata and agent based models are implemented in plain programming languages and domain specific tools. Temporal-spatial information visualization often requires to manually export and transform data. Otherwise the visualization is limited by the ones available in the used tool, if any.
 
