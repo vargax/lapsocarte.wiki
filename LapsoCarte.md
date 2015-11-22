@@ -3,7 +3,7 @@ A common characteristic in urban planning studying and modeling is its temporal-
 
 Systems dynamics, cellular automata and agent based models are implemented both in plain programming languages and domain specific tools. Temporal-spatial information visualization often requires to manually export and transform data. Otherwise the visualization is limited by the ones available in the used tool if any.
 
-It is common to find a grow number of data specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial data. Most visualizations relies on the target data schema, which makes them not reusable in other contexts.
+It is common to find a grow number of data specific visualizations sharing what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial information. Most visualizations relies on the target data schema, which makes them not reusable in other contexts.
 
 Since the nature of the results and its expected representation is essentially the same, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable code basis for basic temporal-spatial data analysis and exploration. The web-based nature of *LapsoCarte* provides an ease and platform-independent access to the visualization.
 
@@ -39,6 +39,8 @@ In *LapsoCarte* data is stored, indexed, retrieved and explored in a generic fou
 - **What**: Secondary grouping level to differentiate between data sets. *Whats* are represented as strings.
 - **When**: Temporal dimension. *Whens* are enumerable and sortable elements, represented as integers.
 - **Where**: Spatial dimension. *Wheres* are geometries represented as points, lines, polylines or polygons.
+
+This data structure is inspired in the MEDET model proposed by Nemocon (2015) to explore temporal-spatial referenced information.
 
 ## Server side data model
 The back-end relies on a given database structure of two tables:
@@ -128,9 +130,10 @@ In *LapsoCarte* a controller is a piece of code responsible of handle a specific
 # Future Work
 
 # References
-- Benjamin Bach, Pierre Dragicevic, Daniel Archambault, Christophe Hurter, Sheelagh Carpendale. A Review of Temporal Data Visualizations Based on Space-Time Cube Operations. Eurographics Conference on Visualization, Jun 2014, Swansea, Wales, United Kingdom. 2014. [https://hal.inria.fr/hal-01006140]
-- Marzieh Berenjkoub, Harsha Nyshadham, Zhigang Deng, Guoning Chen. A Visual Analytic System for Longitudinal Transportation Data of Great Britain. Department of Computer Science, University of Houston, Jul 2015, Houston, Texas, United States of America. [http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf]
-- Günter Emberger, Paul Pfaffenbichler & Leopold Riedl (2010) MARS meets ANIMAP: Interlinking the Model MARS with dynamic Internet Cartography, Journal of Maps, 6:1, 240-249, DOI: 10.4113/jom.2010.1079 [http://dx.doi.org/10.4113/jom.2010.1079]
-- Bracco, Frank. Bracco's Posts: Mapping the City of Houston's Electricity Usage Over Time (blog). The City of Houston Official Site. [http://performance.houstontx.gov/content/mapping-city-houstons-electricity-usage-over-time].
-- Osmani, Addy. Learning JavaScript design patterns. Sebastopol, CA: O'Reilly Media, 2012.
-- Osmani, Addy. Osami's Posts: Patterns For Large-Scale JavaScript Application Architecture (blog). Addy Osmani Blog. [http://addyosmani.com/largescalejavascript/]
+- Benjamin Bach, Pierre Dragicevic, Daniel Archambault, Christophe Hurter, Sheelagh Carpendale. *A Review of Temporal Data Visualizations Based on Space-Time Cube Operations*. Eurographics Conference on Visualization, Jun 2014, Swansea, Wales, United Kingdom. 2014. [https://hal.inria.fr/hal-01006140]
+- Günter Emberger, Paul Pfaffenbichler & Leopold Riedl. *MARS meets ANIMAP: Interlinking the Model MARS with dynamic Internet Cartography*, Journal of Maps, 6:1, 240-249, DOI: 10.4113/jom.2010.1079. 2010. [http://dx.doi.org/10.4113/jom.2010.1079]
+- Marzieh Berenjkoub, Harsha Nyshadham, Zhigang Deng, Guoning Chen. *A Visual Analytic System for Longitudinal Transportation Data of Great Britain*. Department of Computer Science, University of Houston, Houston, Texas, United States of America. 2015. [http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf]
+- Frank Bracco. *Mapping the City of Houston's Electricity Usage Over Time* (blog). The City of Houston Official Site. 2014. [http://performance.houstontx.gov/content/mapping-city-houstons-electricity-usage-over-time].
+- Camilo Nemocon. *MEDET - Modelo para la exploración de datos espacio-temporales*. Master Thesis, Systems and Computing Engineering Department, Los Andes University, Bogotá, Colombia. 2015.
+- Addy Osmani. *Learning JavaScript design patterns*. Sebastopol, CA: O'Reilly Media. 2012.
+- Addy Osmani. *Patterns For Large-Scale JavaScript Application Architecture* (blog). Addy Osmani Blog. 2011. [http://addyosmani.com/largescalejavascript/]
