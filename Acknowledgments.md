@@ -1,14 +1,17 @@
 ## Data Model:
+
 ### Server side data model:
 - Database schema, normalization, indexes and keys.
 - José Abásolo / Diana Benavides
 - ISIS2304: Sistemas Transaccionales
 - 201220
+
 ### Client side data model:
 - Hashed Maps.
 - Camilo Jiménez
 - ISIS1206: Estructuras de Datos
 - 201210
+
 ### Drivers
 - Parsers.
 - Silvia Takahashi
