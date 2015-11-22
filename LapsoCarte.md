@@ -91,19 +91,19 @@ Most drivers are a one-time problem specific implementation and are strongly lin
 |:-:|
 | Mediator Pattern example (Osmani 2011)|
 
- Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post emphasizes: *Notice how at no point do any of the modules __directly communicate__ with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control (...) It is typically significantly more easy to add or remove features to systems which are loosely coupled like this.*
+ Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post explains: *Notice how at no point do any of the modules __directly communicate__ with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control (...) It is typically significantly more easy to add or remove features to systems which are loosely coupled like this.*
 
 The mediator approach works well to synchronise events between modules, but could be needlessly complex to handle shared objects like the GUI current state, the dimensions-indexed JavaScript's map or some library specific objects. To overcome this *LapsoCarte* implements a global accessible and well-know indexed *PROJECT* and *INSTANCE* objects.
 
 ## Controllers and Events
 In *LapsoCarte* a controller is a piece of code responsible of handle a specific task. *MainControllers* are *mediators* while *SubControllers* are *modules*. Most *SubControllers* encapsulate the logic to drive a specific JavaScript library. However, when the task is complex enough, a *SubController* could act as a *mediator* between a group of child *controllers*. This structure generates an hierarchical *MainController* - *SubControllers* tree.
 
-Events trigger calls to controllers' methods. Each controller have *mc_* and *sc_* methods. *mc_* methods are called by *MainControllers* while *sc_* methods are called by *SubControllers*. Mediators sync actions between its *SubControllers* on each *mc_* or *sc_* method call.
+Events trigger a call to controllers' methods. Each controller have *mc_* and *sc_* methods. *mc_* methods are called by *MainControllers* while *sc_* methods are called by *SubControllers*. Mediators sync actions between its *SubControllers* on each *mc_* or *sc_* method call.
 
 ## Shared Global Objects
 There are certain objects that are constantly changing on events calls and are required for multiple controllers. Keep passing this objects back and forth between controllers and mediators could produce synchronization problems and memory leaks, besides an unnecessary overhead.
 
-This issues arise when a controller stores a reference to an object that could be change for another controller. The controller with the wrong reference not only misbehaves but also the object it is referring could not be destroyed by the garbage collector.
+Issues arise when a controller stores a reference to an object that can be changed for another controller. The controller with the wrong reference not only misbehaves but also the old object it is referring could not be destroyed by the garbage collector.
 
 To overcome this *LapsoCarte* uses a simplified *blackboard pattern* for compile-time constants and run-time objects. The objects are indexed using global constants, which allows them to be reached from any controller and eases code refactoring. Unlike standard *blackboard pattern* implementations, all the controllers accessing the global objects run in the same thread, so concurrency is not a problem.
 
