@@ -6,12 +6,11 @@
   1. Drivers
 1. **[Architecture](LapsoCarte#architecture)**
   1. Controllers and Events
-    1. Main Controllers
-    1. Sub Controllers
   1. Shared Global Objects
     1. Compile time PROJECT object
     1. Run time INSTANCE object
     1. Data Keys and Socketio Constants
+  1. Prototype Architecture
 1. **[Development Cycle](LapsoCarte#development-cycle)**
   1. General Code Patterns
     1. EAFP
