@@ -41,9 +41,9 @@ In *LapsoCarte* data is stored, indexed, retrieved and explored in a generic fou
 - **Where**: Spatial dimension. *Wheres* are geometries represented as points, lines, polylines or polygons.
 
 ## Server side data model
-The back-end relies un a given database structure of two tables:
+The back-end relies on a given database structure of two tables:
 - **Main data table**: This table has five columns, one for each dimension plus the data itself. The primary key is a compound key of the four dimensions.
-- **Geometries table**: This table is used to normalize the geometries data. It has a primary key, a geometry and an arbitrary number of additional columns for geometry properties.
+- **Geometries table**: This table is used to normalize the geometries information. It has a primary key, a geometry and an arbitrary number of additional columns for geometry's properties.
 
 |![server_data_model](images/server_data_model.png)|
 |:-:|
@@ -73,12 +73,24 @@ let data = dataMap.get('Nivel')
 |:-:|
 | Client-side geometries map |
 
-Each geometry only exists ones on client's *Leaflet Controller* and its style is updated on each dimension change.
+Each geometry exists only ones on client's *Leaflet Controller* and its style is updated on each dimension change.
 
 ## Drivers
-A *driver* is the bridge between data producers and the data structure *LapsoCarte* relies on. *Drivers* are essentially a set of *parsers* and *bash scripts* who systematically take a given data output and populate the *dimensions* based data structure. The *parser* produces a SQL script and the *bash* script automates the process of retrieve the information, run the parser and populate the database. Most drivers are a problem specific implementations and are strongly linked with the source system output.
+A *driver* is the bridge between data producers and the data structure *LapsoCarte* relies on. *Drivers* are essentially small applications who systematically take a given data input and populate the *dimensions* based data structure.
+
+In a simple implementation a *driver* is a *parser* coupled with a *bash script* which process a given text file. The *parser* reads the source information and produces a SQL script with the required structure. The *bash* script automates the process of retrieve the information, run the parser and populate the database.
+
+Most drivers are a problem specific implementations and are strongly linked with the source system output.
 
 # Architecture
+*LapsoCarte* architecture is based on what is know as the *[Mediator Pattern](http://addyosmani.com/resources/essentialjsdesignpatterns/book/#mediatorpatternjavascript)*:
+
+|![mediator_pattern](images/mediator_pattern.png)|
+|:-:|
+| Mediator Pattern example (Osmani 2014)|
+
+ Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post emphasizes: *Notice how at no point do any of the modules **directly communicate** with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control. It allows modules to broadcast or listen for messages without being concerned with the rest of the system. Messages can be handled by any number of modules at once. It is typically significantly more easy to add or remove features to systems which are loosely coupled like this.*
+
 ## Controllers and Events
 ### Main Controllers
 ### Sub Controllers
