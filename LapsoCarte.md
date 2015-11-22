@@ -78,7 +78,7 @@ Each geometry exists only ones on client's *Leaflet Controller* and its style is
 ## Drivers
 A *driver* is the bridge between data producers and the data structure *LapsoCarte* relies on. *Drivers* are essentially small applications who systematically take a given data input and populate the *dimensions* based data structure.
 
-In a simple implementation a *driver* is a *parser* coupled with a *bash script* which process a given text file. The *parser* reads the source information and produces a SQL script with the required structure. The *bash* script automates the process of retrieve the information, run the parser and populate the database.
+In a simple implementation a *driver* is a *parser* coupled with a *bash script* which process a text file with a given structure. The *parser* reads the file and produces a SQL script with the dimensions based structure. The *bash* script automates the process of retrieve the information, run the parser and populate the database.
 
 Most drivers are a problem specific implementations and are strongly linked with the source system output.
 
@@ -127,4 +127,6 @@ Most drivers are a problem specific implementations and are strongly linked with
 - Benjamin Bach, Pierre Dragicevic, Daniel Archambault, Christophe Hurter, Sheelagh Carpendale. A Review of Temporal Data Visualizations Based on Space-Time Cube Operations. Eurographics Conference on Visualization, Jun 2014, Swansea, Wales, United Kingdom. 2014. [https://hal.inria.fr/hal-01006140]
 - Marzieh Berenjkoub, Harsha Nyshadham, Zhigang Deng, Guoning Chen. A Visual Analytic System for Longitudinal Transportation Data of Great Britain. Department of Computer Science, University of Houston, Jul 2015, Houston, Texas, United States of America. [http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf]
 - Günter Emberger, Paul Pfaffenbichler & Leopold Riedl (2010) MARS meets ANIMAP: Interlinking the Model MARS with dynamic Internet Cartography, Journal of Maps, 6:1, 240-249, DOI: 10.4113/jom.2010.1079 [http://dx.doi.org/10.4113/jom.2010.1079]
-- Bracco, Frank. Bracco’s Posts: Mapping the City of Houston's Electricity Usage Over Time (blog). The City of Houston Official Site. [http://performance.houstontx.gov/content/mapping-city-houstons-electricity-usage-over-time].
+- Bracco, Frank. Bracco's Posts: Mapping the City of Houston's Electricity Usage Over Time (blog). The City of Houston Official Site. [http://performance.houstontx.gov/content/mapping-city-houstons-electricity-usage-over-time].
+- Osmani, Addy. Learning JavaScript design patterns. Sebastopol, CA: O'Reilly Media, 2012.
+- Osmani, Addy. Osami's Posts: Patterns For Large-Scale JavaScript Application Architecture (blog). Addy Osmani Blog. [http://addyosmani.com/largescalejavascript/]
