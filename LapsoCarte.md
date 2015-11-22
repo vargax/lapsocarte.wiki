@@ -89,7 +89,7 @@ Most drivers are a problem specific implementations and are strongly linked with
 |:-:|
 | Mediator Pattern example (Osmani 2014)|
 
- Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post emphasizes: *Notice how at no point do any of the modules **directly communicate** with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control. It allows modules to broadcast or listen for messages without being concerned with the rest of the system. Messages can be handled by any number of modules at once. It is typically significantly more easy to add or remove features to systems which are loosely coupled like this.*
+ Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post emphasizes: *Notice how at no point do any of the modules __directly communicate__ with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control. It allows modules to broadcast or listen for messages without being concerned with the rest of the system. Messages can be handled by any number of modules at once. It is typically significantly more easy to add or remove features to systems which are loosely coupled like this.*
 
 ## Controllers and Events
 ### Main Controllers
