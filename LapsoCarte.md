@@ -110,6 +110,11 @@ Issues arise when one controller stores a reference to an object that could be c
 To overcome this, *LapsoCarte* uses a simplified *blackboard pattern* for compile-time constants and run-time objects. The objects are indexed using global constants, which allows them to be reached from any controller and eases code refactoring. Unlike standard *blackboard pattern* implementations, all the controllers accessing the global objects run in the same thread, so concurrency is not a problem.
 
 All the global constants and shared objects reside in the *Globals.js* file in the project root. This file exports three objects used in both server and client code:
+
+|![globals](images/globals.png)|
+|:-:|
+| Global objects |
+
 - **The _PROJECT_ object**: This object defines all the project-specific variables used across all controllers. The *PROJECT* object acts as a single point of intervention to easily  adjust *LapsoCarte* to different data sets. It is a *compile-time* object in the sense that it is defined *before* the application execution.
   - **The _INSTANCE_ object**: This is a run-time object stored inside the *PROJECT* object. The *INSTANCE* object is the *blackboard* that contains the references to the objects used by multiple controllers.
 - **Data keys object**: This object defines the keys used to save and retrieve the elements in the *INSTANCE* object.
@@ -125,9 +130,15 @@ The color convention for the next graphs is:
 - **Globals**:
  - Yellow-border controllers access or update elements in the _PROJECT_ or _INSTANCE_ objects.
 
-|![arch](images/arch.png)|
+### Server side architecture
+|![server_arch](images/server_arch.png)|
 |:-:|
-| *LapsoCarte* prototype's architecture |
+| Server side prototype's architecture |
+
+### Client side architecture
+|![client_arch](images/client_arch.png)|
+|:-:|
+| Client side prototype's architecture |
 
 # Use Cases
 ## Sample Dataset
