@@ -5,7 +5,7 @@ Systems dynamics, cellular automata and agent based models are implemented in pl
 
 It is common to find a grow number of data specific visualizations that use what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial information. Most visualizations rely on the target data schema, which makes them not reusable in other contexts.
 
-Since the nature of the results and its expected representation is essentially the same, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable codebase for basic temporal-spatial data analysis and exploration. The web-based nature of *LapsoCarte* provides a platform-independent access to the visualization.
+Since the nature of the results and its expected representation is essentially the same, *LapsoCarte* proposes a generic data representation coupled with a case-specific data-level integration strategy. This approach provides a reusable codebase for basic temporal-spatial data analysis and exploration. In addition the web-based nature of *LapsoCarte* provides a platform-independent access to the visualization.
 
 ## Background
 The following are some  examples of time juxtaposing visualizations for temporal spatial data sets:
