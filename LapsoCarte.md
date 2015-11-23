@@ -98,7 +98,7 @@ Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](ht
 The mediator approach works well to synchronise events between modules. However, this could be needlessly complex to handle shared objects like the GUI current state, the dimensions-indexed JavaScript's map or some library specific objects. To overcome this, *LapsoCarte* implements a global accessible and well-known indexed *PROJECT* and *INSTANCE* objects.
 
 ## Controllers and Events
-In *LapsoCarte* a controller is a piece of code responsible of handle a specific task. *MainControllers* are *mediators* while *SubControllers* are *modules*. Most *SubControllers* encapsulate the logic to drive a specific JavaScript library. However, when the task is complex enough, a *SubController* could act as a *mediator* between a group of child *controllers*. This structure generates a hierarchical *MainController* - *SubControllers* tree.
+In *LapsoCarte* a controller is a piece of code responsible of handle a specific task. *MainControllers* are *mediators* while *SubControllers* are *modules*. Most *SubControllers* encapsulate the logic to drive a specific JavaScript library. However, when the task is too complex, a *SubController* could act as a *mediator* between a group of child *controllers*. This structure generates a hierarchical *MainController* - *SubControllers* tree.
 
 Events trigger a call to controllers' methods. Each controller have *mc_* and *sc_* methods. *mc_* methods are called by *MainControllers* while *sc_* methods are called by *SubControllers*. Mediators sync actions between its *SubControllers* on each *mc_* or *sc_* method call.
 
