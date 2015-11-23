@@ -179,6 +179,7 @@ sc_spatialObjectOver(gid) {
 ```
 
 The last code segment shows the key elements of the prototype's architecture:
+
 1. A controller captures an event and notifies its mediator.
 1. The mediator handled the event logic:
   1. Retrieves configuration parameters from the global PROJECT object.
