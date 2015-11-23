@@ -80,9 +80,9 @@ let data = dataMap.get('Nivel')
 Each geometry exists only once on the client's *Leaflet Controller* and its style is updated on each dimension change.
 
 ## Drivers
-A *driver* is the bridge between data producers and *LapsoCarte’s* data schema. *Drivers* are essentially small applications who systematically take a given data input and populate the *dimensions* based data structure.
+A *driver* is a bridge between data producers and *LapsoCarte’s* data schema. *Drivers* are essentially small applications who systematically take a given data input and populate the *dimensions* based data structure.
 
-In a simple implementation, a *driver* is a *parser* coupled with a *bash script* which processes a text file with a given structure. The *parser* reads the file and produces a SQL script who creates the dimensions based structure in a database. The *bash* script automates the process of retrieving the information, running the parser and populating the database.
+In a simple implementation, a *driver* is a *parser* coupled with a *bash script* which processes a text file with a given structure. The *parser* reads the file and produces a SQL script which creates the dimensions based structure in a database. The *bash* script automates the process of retrieving the information, running the parser and populating the database.
 
 Most drivers are a one-time problem-specific implementation and are strongly linked with the source system output.
 
