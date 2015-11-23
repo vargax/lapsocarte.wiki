@@ -84,7 +84,7 @@ A *driver* is a bridge between data producers and *LapsoCarte’s* data schema. 
 
 In a simple implementation, a *driver* is a *parser* coupled with a *bash script* which processes a text file with a given structure. The *parser* reads the file and produces a SQL script which creates the dimensions based structure in a database. The *bash* script automates the process of retrieving the information, running the parser and populating the database.
 
-Most drivers are a one-time problem-specific implementation and are strongly linked with the source system output.
+Most drivers are a one-time problem-specific implementation because they are strongly linked with the source system output.
 
 # Architecture
 *LapsoCarte* architecture is based on a variation of the *[Mediator Pattern](http://addyosmani.com/resources/essentialjsdesignpatterns/book/#mediatorpatternjavascript)*:
