@@ -60,7 +60,7 @@ By design, the database is in *third normal form* for dimensions, data and geome
 | Server-side sample data |
 
 ## Client side data model
-In the front-end data, exploration follows a hierarchical structure: *How*, *What*, *When*, *Where*. The first time a user loads *LapsoCarte* the client downloads all *data* and *geometries* in JSON format.
+In the front-end data, exploration follows a hierarchical structure: *How*, *What*, *When*, *Where*. When the user loads *LapsoCarte* for the first time, the browser downloads all *data* and *geometries* in JSON format.
 
 *Data* is sent by the server in the aforementioned hierarchical structure. Once received, the client builds a JavaScript map to efficiently browse data. For example to access the element in row 47245 of the server-side sample data:
 
