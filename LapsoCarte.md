@@ -91,7 +91,7 @@ Most drivers are a one-time problem-specific implementation because they are str
 
 |![mediator_pattern](images/mediator_pattern.png)|
 |:-:|
-| Mediator Pattern example (Osmani 2011)|
+| Mediator Pattern example (Osmani 2011) |
 
 Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post explains: *Notice how at no point do any of the modules __directly communicate__ with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control (...) It is typically easier to add or remove features to systems which are loosely coupled like this.*
 
@@ -112,8 +112,8 @@ To overcome this, *LapsoCarte* uses a simplified *blackboard pattern* for compil
 All the global constants and shared objects reside in the *Globals.js* file in the project root. This file exports three objects used in both server and client code:
 - **The _PROJECT_ object**: This object defines all the project-specific variables used across all controllers. The *PROJECT* object acts as a single point of intervention to easily  adjust *LapsoCarte* to different data sets. It is a *compile-time* object in the sense that it is defined *before* the application execution.
 - **The _INSTANCE_ object**: This is a run-time object stored inside the *PROJECT* object. The *INSTANCE* object is the *blackboard* that contains the references to the objects used by multiple controllers.
-- Data keys object: This object defines the keys used to save and retrieve the elements in the *INSTANCE* object.
-- SOCKETIO_CONSTANTS: This object contains the strings used by server and client *SocketioController* to identify the messages sent through the socket.
+- **Data keys object**: This object defines the keys used to save and retrieve the elements in the *INSTANCE* object.
+- **Socketio constants**: This object contains the strings used by server and client *SocketioController* to identify the messages sent through the socket.
 
 ## Putting it all together
 The color convention for the next graphs is:
