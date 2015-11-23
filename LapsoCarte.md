@@ -16,7 +16,7 @@ The following are some  examples of time juxtaposing visualizations for temporal
 |:-:|
 | ANIMAP Interface (Emberger, Pfaffenbichler y Riedl 2010) |
 
-[Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application processes the data of routes and frequencies published by the *Great Britain Transport Authority* and depicts it in an interactive web application. A map in the center represents the *spatial dimension* and two sliders on top  which allows to navigate in the *temporal dimension*. The application provides filters for the represented data and a plot view in the bottom:
+[Berenjkoub et al. (2015)](http://www.cs.uh.edu/docs/cosc/technical-reports/2015/15_01.pdf) proposed a web-based tool to analyze the longitudinal transportation data of Great Britain. The application processes the data of routes and frequencies published by the *Great Britain Transport Authority* and depicts it in an interactive web application. A map in the center represents the *spatial dimension* and two sliders on top allows to navigate in the *temporal dimension*. The application provides filters for the represented data and a plot view in the bottom:
 
 |![berenjkoub_et_al_2015](images/berenjkoub_et_al_2015.png)|
 |:-:|
@@ -95,7 +95,7 @@ Most drivers are a one-time problem-specific implementation because they are str
 
 Osmani in its *[Patterns For Large-Scale JavaScript Application Architecture](http://addyosmani.com/largescalejavascript/)* blog post explains: *Notice how at no point do any of the modules __directly communicate__ with one another. It (the mediator) decouples modules by introducing an intermediary as a central point of control (...) It is typically easier to add or remove features to systems which are loosely coupled like this.*
 
-The mediator approach works well to synchronise events between modules. However, this could be needlessly complex to handle shared objects like the GUI current state, the dimensions-indexed JavaScript's map or some library specific objects. To overcome this, *LapsoCarte* implements a global accessible and well-known indexed *PROJECT* and *INSTANCE* objects.
+The mediator approach works well to synchronise events between modules. However, this could be needlessly complex to handle shared objects like the GUI current state, the dimensions-indexed JavaScript's map or some library specific objects. To overcome this, *LapsoCarte* implements a global accessible *PROJECT* and *INSTANCE* objects.
 
 ## Controllers and Events
 In *LapsoCarte* a controller is a piece of code responsible of handle a specific task. *MainControllers* are *mediators* while *SubControllers* are *modules*. Most *SubControllers* encapsulate the logic to drive a specific JavaScript library. However, when the task is too complex, a *SubController* could act as a *mediator* between a group of child *controllers*. This structure generates a hierarchical *MainController* - *SubControllers* tree.
@@ -103,17 +103,17 @@ In *LapsoCarte* a controller is a piece of code responsible of handle a specific
 Events trigger a call to controllers' methods. Each controller have *mc_* and *sc_* methods. *mc_* methods are called by *MainControllers* while *sc_* methods are called by *SubControllers*. Mediators sync actions between its *SubControllers* on each *mc_* or *sc_* method call.
 
 ## Shared Global Objects
-There are some objects, such as the current when, where and data set, that are constantly changing by user interaction and are required for multiple controllers. Passing these objects back and forth between controllers and mediators could produce synchronization problems and memory leaks, besides an unnecessary overhead.
+There are some objects, such as the current when, where and data set, that are constantly changing by user interaction and are required for multiple controllers. Passing these objects back and forth between controllers could produce synchronization problems and memory leaks, besides an unnecessary overhead.
 
-Issues arise when a controller stores a reference to an object that is changed for another controller. The controller with the wrong reference not only misbehaves but also the old object can not be destroyed by the garbage collector.
+Issues arise when one controller stores a reference to an object that could be changed for another controller. The controller with the wrong reference not only misbehaves but also the old object can not be destroyed by the garbage collector.
 
 To overcome this, *LapsoCarte* uses a simplified *blackboard pattern* for compile-time constants and run-time objects. The objects are indexed using global constants, which allows them to be reached from any controller and eases code refactoring. Unlike standard *blackboard pattern* implementations, all the controllers accessing the global objects run in the same thread, so concurrency is not a problem.
 
 All the global constants and shared objects reside in the *Globals.js* file in the project root. This file exports three objects used in both server and client code:
 - **The _PROJECT_ object**: This object defines all the project-specific variables used across all controllers. The *PROJECT* object acts as a single point of intervention to easily  adjust *LapsoCarte* to different data sets. It is a *compile-time* object in the sense that it is defined *before* the application execution.
-- **The _INSTANCE_ object**: This is a run-time object stored inside the *PROJECT* object. The *INSTANCE* object is the *blackboard* that contains the references to the objects used by multiple controllers.
+  - **The _INSTANCE_ object**: This is a run-time object stored inside the *PROJECT* object. The *INSTANCE* object is the *blackboard* that contains the references to the objects used by multiple controllers.
 - **Data keys object**: This object defines the keys used to save and retrieve the elements in the *INSTANCE* object.
-- **Socketio constants**: This object contains the strings used by server and client *SocketioController* to identify the messages sent through the socket.
+- **Socketio constants**: This object contains the strings used by server and client *SocketioControllers* to identify the messages sent through the socket.
 
 ## Putting it all together
 The color convention for the next graphs is:
