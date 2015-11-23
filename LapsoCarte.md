@@ -135,10 +135,16 @@ The color convention for the next graphs is:
 |:-:|
 | Server side prototype's architecture |
 
+The server side has five controllers: four modules and one mediator. The *ExpressController* handles the Express Framework which acts as HTTP server. The *SocketioController* drives the Socket IO library for socket communication between server and client. The *DatabaseController* connects and makes the queries to the PostgreSQL database. The *DataController* builds the indexed data structures and calculates descriptive statistics for the retrieved data.
+
+ The *LapsoCarteServerController* acts as mediator between the four modules. In particular, the *server controller* initializes the modules in order so the web server only accepts connections when all modules are ready.
+
 ### Client side architecture
 |![client_arch](images/client_arch.png)|
 |:-:|
 | Client side prototype's architecture |
+
+The client side has ten controllers: six modules, three mediators and one support controller.
 
 # Use Cases
 ## Sample Dataset
