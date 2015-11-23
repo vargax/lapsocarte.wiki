@@ -144,7 +144,41 @@ The server side has five controllers: four modules and one mediator. The *Expres
 |:-:|
 | Client side prototype's architecture |
 
-The client side has ten controllers: six modules, three mediators and one support controller.
+The client side has ten controllers: six modules, three mediators and one support controller. *LapsoCarteAppController* is the mediator for the client's backend. It syncs the client-side communication and data modules with the user interface.
+
+The *GUIController* handles the client frontend, synchronizing the visual elements on user interaction. The next code segment shows the *GUIController* actions when the user fires a mouse over event on the *Where* dimension:
+
+```javascript
+/*
+    The LeafletController calls this GUIController's method when an instance of its child LeafletLayerController
+    recive a mouse over event. The gid parameter is the LeafletLayerController WHERE dimension id.
+*/
+sc_spatialObjectOver(gid) {
+    // Get color for focused elements from the global PROJECT object:
+    let color = glbs.PROJECT.FOCUSED_COLOR;
+
+    // Tell LeafletController to change the color of the object:
+    _leafletController.mc_colorGeometry(gid, color);
+
+    // Get the properties for the given WHERE:
+    let info = Object.assign({}, geometriesMap.get(gid)['properties']);
+
+    // If there is data for the current state:
+    if(instance[DATA_MAP]) {
+        // Retrieve the current WHEN from the global INSTANCE and add it to the info object
+        info[glbs.PROJECT.COLUMN_WHEN] = instance[CURRENT_WHEN];
+        // Retrieve the data for the current WHAT in the current WHEN for the selected WHERE
+        info[instance[CURRENT_WHAT]]   = instance[DATA_MAP].get(gid);
+    }
+    // Display the information in the InfoWidgetController
+    _infoWidgetController.mc_updateInfo(info);
+}
+```
+
+The last code segment shows the key elements of the proposed architecture:
+1. A controller captures an event and notifies its mediator
+1. The mediator handles the event:
+  1. Retrieves
 
 # Use Cases
 ## Sample Dataset
