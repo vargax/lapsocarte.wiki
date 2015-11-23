@@ -150,8 +150,9 @@ The *GUIController* handles the client frontend, synchronizing the visual elemen
 
 ```javascript
 /*
-    The LeafletController calls this GUIController's method when an instance of its child LeafletLayerController
-    recive a mouse over event. The gid parameter is the LeafletLayerController WHERE dimension id.
+    The LeafletController calls this GUIController's method when
+    an instance of its child LeafletLayerController recive a mouse over
+    event. The gid parameter is the LeafletLayerController WHERE dimension id.
 */
 sc_spatialObjectOver(gid) {
     // Get color for focused elements from the global PROJECT object:
@@ -165,9 +166,11 @@ sc_spatialObjectOver(gid) {
 
     // If there is data for the current state:
     if(instance[DATA_MAP]) {
-        // Retrieve the current WHEN from the global INSTANCE and add it to the info object
+        // Retrieve the current WHEN from the global INSTANCE
+        // and add it to the info object
         info[glbs.PROJECT.COLUMN_WHEN] = instance[CURRENT_WHEN];
-        // Retrieve the data for the current WHAT in the current WHEN for the selected WHERE
+        // Retrieve the data for the current WHAT in the current WHEN
+        // for the selected WHERE
         info[instance[CURRENT_WHAT]]   = instance[DATA_MAP].get(gid);
     }
     // Display the information in the InfoWidgetController
@@ -175,10 +178,12 @@ sc_spatialObjectOver(gid) {
 }
 ```
 
-The last code segment shows the key elements of the proposed architecture:
-1. A controller captures an event and notifies its mediator
-1. The mediator handles the event:
-  1. Retrieves
+The last code segment shows the key elements of the prototype's architecture:
+1. A controller captures an event and notifies its mediator.
+1. The mediator handled the event logic:
+  1. Retrieves configuration parameters from the global PROJECT object.
+  1. Retrieves current state variables from the global INSTANCE object.
+  1. Calls the required methods in its SubControllers.
 
 # Use Cases
 ## Sample Dataset
