@@ -1,7 +1,7 @@
 # Introduction
 A common characteristic in urban planning and modeling is the temporal-spatial nature of information. Researchers of multiple disciplines use different tools and approaches to explore historical data or build and run simulation models.
 
-Systems dynamics, cellular automata and agent based models are implemented in plain programming languages and domain specific tools. Temporal-spatial information visualization often requires to manually export and transform data. Otherwise the visualization is limited by the ones available in the used tool, if any.
+Systems dynamics, cellular automata and agent based models are implemented in plain programming languages and domain specific tools. Temporal-spatial information visualization often requires to manually export and transform data. Otherwise the visualization is limited by the ones available in the used tool.
 
 It is common to find a grow number of data specific visualizations that use what Bach et al. ([2014](https://hal.inria.fr/hal-01006140)) define as *time juxtaposing* representation for temporal-spatial information. Most visualizations rely on the target data schema, which makes them not reusable in other contexts.
 
