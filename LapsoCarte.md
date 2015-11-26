@@ -208,14 +208,14 @@ The frontend uses [**LeafletJS**](http://leafletjs.com/) to represent the *Where
 *LapsoCarte* usage cycle has been tested with two different data sets:
 
 ## Generic Schelling Model
-The Schelling's Segregation Model was proposes by Thomas Schelling in 1971. In the model there are dwellings, individuals and populations. Each individual belongs to a population. On each iteration every individual decide if stay on his current dwelling or move to another one. The decision depends on the number of neighbors of his same population respect to a given tolerance factor.
+The Schelling's Segregation Model was proposes by Thomas Schelling in 1971. In the model there are dwellings, individuals and populations. Each individual belongs to a population. On each iteration every individual decides if stay on his current dwelling or move to another one. The decision depends on the number of neighbors of his same population, respect to a given tolerance factor.
 
 A basic Schelling Model was implemented using JavaScript. Dwellings were the 43225 blocks of the city of Bogotá. Each dwelling was randomly assigned to a given population. A fixed tolerance level was set for all populations. A neighbor was any individual in radius of 1 kilometer of the current dwelling. If the individual moves, he randomly selects a new dwelling from the empty ones.
 
-Tests made with the model's results dataset revealed two performance issues. The first one was related with an early proposed single-table database structure for the server side data model. The duplicate geometries's data consumed a significant amount of storage, RAM and bandwidth. Next prototypes solved this normalizing the geometries information on the database.
+Tests made with the model's results dataset revealed two performance issues. The first one was related to an early proposed single-table database structure for the server side data model. The duplicate geometries's data consumed a significant amount of storage, RAM and bandwidth. Next prototypes solved this by normalizing the geometries information on the database.
 
-The second identified limitation is relate with the number of polygons that *Leaflet* can handle simultaneously. Test show a significant performance drop when working over 3000 polygons. There is a series of proposed alternatives to deal with this:
-- Migrate to the next *Leaflet* version once available for production. *Leaflet* v1 is a major library update, who significantly improves performance, specially when working with polygons.
+The second identified limitation is related to the number of polygons that *Leaflet* can handle simultaneously. Tests show a significant performance drop when working over 3000 polygons. There is a series of proposed alternatives to deal with this:
+- Migrate to the next *Leaflet* version once available for production. *Leaflet* version 1 is a major library update, which significantly improves performance, specially when working with polygons.
 - Reduce geometries complexity on the server-side using the *PostGIS*'s simplify function. This function reduces geometries's complexity using the *Douglas-Peucker* algorithm.
 - Implement a semantic zoom to reduce the number of simultaneously-displayed polygons.
 
