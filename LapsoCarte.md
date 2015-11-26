@@ -220,20 +220,20 @@ The second identified limitation is related to the number of polygons that *Leaf
 - Implement a semantic zoom to reduce the number of simultaneously-displayed polygons.
 
 ## VENSIM MARS Simulation
-This dataset is the result of a *Metropolitan Activity Relocation Simulator* model for the city of Bogotá (Colombia). The model is implemented in *VENSIM*, a general purpose systems dynamics simulator. The output is a comma-separated file with the data series for ten different variables across 30 time periods. The spatial dimension is a shape of 127 districts of Bogotá.
+This dataset is the result of a *Metropolitan Activity Relocation Simulator (MARS)* model for the city of Bogotá (Colombia). The model is implemented in *VENSIM*, a general purpose systems dynamics simulator. The output is a comma-separated file with the data series for ten different variables across 30 time periods. The spatial dimension is a shape of 127 districts of Bogotá.
 
-The driver was implemented in Python and Bash. The Python parser takes the *VENSIM*'s csv output file and generates a SQL script which recreates the *main_data_table*. The SQL script for the **gometries_table** is generated using the *PostGIS*'s *shp2pgsql* tool. The bash-script automates the parser and *shp2pgsql* execution and populates the PostgreSQL database.
+The driver was implemented in Python and Bash. The Python parser takes the *VENSIM's* csv output file and generates a SQL script which recreates the *main_data_table*. The SQL script for the *gometries_table* is generated using the *PostGIS's* *shp2pgsql* tool. The bash-script automates the parser and *shp2pgsql* execution and populates the PostgreSQL database.
 
 The application was deployed in a local server at Los Andes University. Researches of the *Urban and Regional Sustainability* group used *LapsoCarte* to visualize the *MARS* model's results.
 
-Users valued the tool but evidence the necessity of:
+Users valued the tool but evidence the need of:
 - Add a legend to know data ranges of the choropleth function.
 - Add descriptive statistics for the displayed data.
 - Add contextual graphics to support data analysis.
 - Implement a sync side by side view to compare two data-sets.
 
 # Future Work
-The user test made, give valuable insights on the future work on *LapsoCarte*. From the user experience perspective, a descriptive statistics table and support graphics are needed in order to analyze and contextualize data. A synchronized side-by-side visualization would help experts to observe correlations evolution on multiple-variable data sets. Performance issues must be solved in order to visualise data sets involving over a thousand polygons.
+The user tests presented above, Generic Schelling Model and VENSIM MARS Simulation, give valuable insights on the future work on *LapsoCarte*. From the user experience perspective, a descriptive statistics table and support graphics are needed in order to analyze and contextualize data. A synchronized side-by-side visualization would help experts to observe correlations evolution on multiple-variable data sets. Performance issues must be solved in order to visualise data sets involving over a thousand polygons.
 
 It would be interesting to implement a logger module to save the analysis session, so it could be recreated. Another useful feature to add would be a MEDET query builder. Finally the application should have an authentication layer to access the visualization.
 
