@@ -135,7 +135,7 @@ The color convention for the next graphs is:
 |:-:|
 | Server side prototype's architecture |
 
-The server side has five controllers: four modules and one mediator. The *ExpressController* handles the Express Framework which acts as HTTP server. The *SocketioController* drives the Socket IO library for socket communication between server and client. The *DatabaseController* connects and makes the queries to the PostgreSQL database. The *DataController* builds the indexed data structures and calculates descriptive statistics for the retrieved data.
+The server side has five controllers: four modules and one mediator. The *ExpressController* handles the Express Framework which acts as HTTP server. The *SocketioController* drives the Socket IO library for socket communication between server and client. The *DatabaseController* connects and makes the queries to the PostgreSQL database. The *DataController* builds the hierarchical data structure and calculates descriptive statistics for each level.
 
  The *LapsoCarteServerController* acts as mediator between the four modules. In particular, the *server controller* initializes the modules in order so the web server only accepts connections when all modules are ready.
 
@@ -146,7 +146,7 @@ The server side has five controllers: four modules and one mediator. The *Expres
 
 The client side has ten controllers: six modules, three mediators and one support controller. *LapsoCarteAppController* is the mediator for the client's backend. It syncs the client-side communication and data modules with the user interface.
 
-The *GUIController* handles the client frontend, synchronizing the visual elements on user interaction. The next code segment shows the *GUIController* actions when the user fires a mouse over event on the *Where* dimension:
+The *GUIController* handles the client frontend, synchronizing the visual elements on user interaction. The next code segment shows the *GUIController* actions when the user fires a mouse over event on an element in the *Where* dimension:
 
 ```javascript
 /*
@@ -167,7 +167,7 @@ sc_spatialObjectOver(gid) {
     // If there is data for the current state:
     if(instance[DATA_MAP]) {
         // Retrieve the current WHEN from the global INSTANCE
-        // and add it to the info object
+        // and add it to the object
         info[glbs.PROJECT.COLUMN_WHEN] = instance[CURRENT_WHEN];
         // Retrieve the data for the current WHAT in the current WHEN
         // for the selected WHERE
@@ -184,12 +184,48 @@ The last code segment shows the key elements of the prototype's architecture:
 1. The mediator handled the event logic:
   1. Retrieves configuration parameters from the global PROJECT object.
   1. Retrieves current state variables from the global INSTANCE object.
-  1. Calls the required methods in its SubControllers.
+  1. Calls the required methods on its SubControllers.
+
+# Graphical Interface
+*LapsoCarte* features a simple and easy to use user interface:
+
+|![gui](images/gui.png)|
+|:-:|
+| *LapsoCarte* Graphical User Interface |
+
+The *How* and *What* dimensions selectors are located on the bottom left corner. Once the user selects a *How* and *What*, the application loads the *When* and *Where* dimensions.
+
+The *When* dimension is represented as a slider on the bottom right of the window. The slider adjust its scale to graphically show the available *whens* for the selected *how* and *what* dimensions. The user can interact with the slider using the keyboard's right and left keys, the mouse or by touch if using a touch-enable screen.
+
+The *where* dimension is represented as a map in the center of the window. Each *where* is drawn as its corresponding geometry. The color of the geometry is calculated from the spatial-temporal data using a linear choropleth function. The function minimum and maximum are the absolute min and max values for the whole *how-what* dataset. The user can navigate the *where* dimension using the expected pan and zoom actions through the keyboard, mouse or touch gestures.
+
+# Implementation
+*LapsoCarte* code is written in **ECMAScript 6** and uses [**Babel**](https://babeljs.io/) for backward compatibility. *LapsoCarte* implementation is based on a set of popular open source libraries and tools:
+
+## Back-end technologies
+The backend relies on [**PostGIS**](http://postgis.net/) as a database engine. [**NodeJS**](https://nodejs.org/en/), [Express](http://expressjs.com/) and [Socket.oi](http://socket.io/)  are used as a server-side platform. [jStat](https://github.com/jstat/jstat) is used by the *DataController* to calculate descriptive statistics.
+
+## Front-end technologies
+The frontend uses [**LeafletJS**](http://leafletjs.com/) to represent the *Where* or spatial dimension. [**noUiSlider**](http://refreshless.com/nouislider/) handles the *when* or temporal dimension. [jQuery](https://jquery.com/) is used to manage web browser events, [Less](http://lesscss.org/) to compile the CSS stylesheets and [Handlebars](http://handlebarsjs.com/) to manage HTML templates.
 
 # Use Cases
-## Sample Dataset
+*LapsoCarte* usage cycle has been tested with two different data sets:
+
 ## VENSIM MARS Simulation
+This dataset is the result of a *Metropolitan Activity Relocation Simulator* model for the city of Bogotá (Colombia). The model is implemented in *VENSIM*, a general purpose systems dynamics simulator. The output is a comma-separated file with the data series for ten different variables across 30 time periods. The spatial dimension is a shape of 127 districts of Bogotá.
+
+The driver was implemented in Python and Bash. The Python parser takes the *VENSIM*'s csv output file and generates a SQL script which recreates the *main_data_table*. The SQL script for the **gometries_table** is generated using the *PostGIS*'s *shp2pgsql* tool. The bash-script automates the parser and *shp2pgsql* execution and populates the PostgreSQL database.
+
+The application was deployed in a local server at Los Andes University. Researches of the *Urban and Regional Sustainability* group used *LapsoCarte* to visualize the *MARS* model's results.
+
+Users valued the tool but evidence the necessity of:
+- Add a legend to know data ranges of the choropleth function.
+- Add descriptive statistics for the displayed data.
+- Add contextual graphics to support data analysis.
+- Implement a sync side by side view to compare two data-sets.
+
 ## Generic Schelling Model
+The Schelling Model was 
 
 # Known Limitations
 

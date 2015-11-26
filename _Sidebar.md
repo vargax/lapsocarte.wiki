@@ -8,8 +8,11 @@
   1. Controllers and Events
   1. Shared Global Objects
   1. Putting it all together
+1. **[Graphical Interface](LapsoCarte#graphical-interface)**
+1. **[Implementation](LapsoCarte#implementation)**
+  1. Back-end technologies
+  1. Front-end technologies
 1. **[Use Cases](LapsoCarte#use-cases)**
-  1. Sample Dataset
   1. VENSIM MARS Simulation
   1. Generic Schelling Model
 1. **[Known Limitations](LapsoCarte#known-limitations)**
