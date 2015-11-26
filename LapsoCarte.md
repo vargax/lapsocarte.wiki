@@ -181,13 +181,13 @@ sc_spatialObjectOver(gid) {
 The last code segment shows the key elements of the prototype's architecture:
 
 1. A controller captures an event and notifies its mediator.
-1. The mediator handled the event logic:
+1. The mediator handles the event logic:
   1. Retrieves configuration parameters from the global PROJECT object.
   1. Retrieves current state variables from the global INSTANCE object.
-  1. Calls the required methods on its SubControllers.
+  1. Calls the required methods on its *SubControllers*.
 
 # Graphical Interface
-*LapsoCarte* features a simple and easy to use user interface:
+*LapsoCarte* features a simple and intuitive user interface:
 
 |![gui](images/gui.png)|
 |:-:|
@@ -195,9 +195,9 @@ The last code segment shows the key elements of the prototype's architecture:
 
 The *How* and *What* dimensions selectors are located on the bottom left corner. Once the user selects a *How* and *What*, the application loads the *When* and *Where* dimensions.
 
-The *When* dimension is represented as a slider on the bottom right of the window. The slider adjust its scale to graphically show the available *whens* for the selected *how* and *what* dimensions. The user can interact with the slider using the keyboard's right and left keys, the mouse or by touch if using a touch-enable screen.
+The *When* dimension is represented as a slider on the bottom right of the window. The slider adjusts its scale to graphically show the available *Whens* for the selected *How* and *What* dimensions. The user can interact with the slider using the keyboard's right and left keys, the mouse or by touch if using a touch-screen.
 
-The *where* dimension is represented as a map in the center of the window. Each *where* is drawn as its corresponding geometry. The color of the geometry is calculated from the spatial-temporal data using a linear choropleth function. The function minimum and maximum are the absolute min and max values for the whole *how-what* data set. The user can navigate the *where* dimension using the standard pan and zoom actions through the keyboard, mouse or touch gestures.
+The *Where* dimension is represented as a map in the center of the window. Each *Where* is drawn as its corresponding geometry. The color of the geometry is calculated from the spatial-temporal data using a linear choropleth function. The function minimum and maximum are the absolute min and max values for the whole *How-What* data set. The user can navigate the *Where* dimension using the standard pan and zoom actions through the keyboard, mouse or touch gestures.
 
 # Implementation
 *LapsoCarte* code is written in **ECMAScript 6** and uses [**Babel**](https://babeljs.io/) for backward compatibility. *LapsoCarte* implementation is based on a set of popular open source libraries and tools. The backend relies on [**PostGIS**](http://postgis.net/) as a database engine. [**NodeJS**](https://nodejs.org/en/), [Express](http://expressjs.com/) and [Socket.oi](http://socket.io/)  are used as a server-side platform. [jStat](https://github.com/jstat/jstat) is used by the *DataController* to calculate descriptive statistics.
