@@ -42,7 +42,7 @@ In *LapsoCarte* data is stored, indexed, retrieved and explored in a generic fou
 - **When**: Temporal dimension. *Whens* are enumerable and sortable elements, represented as integers.
 - **Where**: Spatial dimension. *Wheres* are geometries represented as points, lines, polylines or polygons.
 
-This data structure is influenced by the MEDET model proposed by Nemocon (2015) to explore temporal-spatial referenced information.
+This data structure is influenced by the Spatial-temporal Data Exploration Model (MEDET) proposed by Nemocon (2015) to explore temporal-spatial referenced information.
 
 ## Server side data model
 The back-end relies on a given database structure of two tables:
@@ -197,7 +197,7 @@ The *How* and *What* dimensions selectors are located on the bottom left corner.
 
 The *When* dimension is represented as a slider on the bottom right of the window. The slider adjust its scale to graphically show the available *whens* for the selected *how* and *what* dimensions. The user can interact with the slider using the keyboard's right and left keys, the mouse or by touch if using a touch-enable screen.
 
-The *where* dimension is represented as a map in the center of the window. Each *where* is drawn as its corresponding geometry. The color of the geometry is calculated from the spatial-temporal data using a linear choropleth function. The function minimum and maximum are the absolute min and max values for the whole *how-what* dataset. The user can navigate the *where* dimension using the standard pan and zoom actions through the keyboard, mouse or touch gestures.
+The *where* dimension is represented as a map in the center of the window. Each *where* is drawn as its corresponding geometry. The color of the geometry is calculated from the spatial-temporal data using a linear choropleth function. The function minimum and maximum are the absolute min and max values for the whole *how-what* data set. The user can navigate the *where* dimension using the standard pan and zoom actions through the keyboard, mouse or touch gestures.
 
 # Implementation
 *LapsoCarte* code is written in **ECMAScript 6** and uses [**Babel**](https://babeljs.io/) for backward compatibility. *LapsoCarte* implementation is based on a set of popular open source libraries and tools. The backend relies on [**PostGIS**](http://postgis.net/) as a database engine. [**NodeJS**](https://nodejs.org/en/), [Express](http://expressjs.com/) and [Socket.oi](http://socket.io/)  are used as a server-side platform. [jStat](https://github.com/jstat/jstat) is used by the *DataController* to calculate descriptive statistics.
@@ -208,14 +208,14 @@ The frontend uses [**LeafletJS**](http://leafletjs.com/) to represent the *Where
 *LapsoCarte* usage cycle has been tested with two different data sets:
 
 ## Generic Schelling Model
-The Schelling's Segregation Model was proposes by Thomas Schelling in 1971. In the model there are dwellings, individuals and populations. Each individual belongs to a population. On each iteration every individual decide if stay in his current dwelling or move to another one. The decision depends on the number of neighbors of his same population respect to a given tolerance factor.
+The Schelling's Segregation Model was proposes by Thomas Schelling in 1971. In the model there are dwellings, individuals and populations. Each individual belongs to a population. On each iteration every individual decide if stay on his current dwelling or move to another one. The decision depends on the number of neighbors of his same population respect to a given tolerance factor.
 
-A basic Schelling Model was implemented using JavaScript. Dwellings were the 43225 blocks of the city of Bogotá. Each dwelling was randomly assigned to a given population. A fixed tolerance level was set for all populations. A neighbor was any individual in radius of 1 kilometer of the current dwelling. If the individual moves, he randomly select a dwelling from the empty ones.
+A basic Schelling Model was implemented using JavaScript. Dwellings were the 43225 blocks of the city of Bogotá. Each dwelling was randomly assigned to a given population. A fixed tolerance level was set for all populations. A neighbor was any individual in radius of 1 kilometer of the current dwelling. If the individual moves, he randomly selects a new dwelling from the empty ones.
 
 Tests made with the model's results dataset revealed two performance issues. The first one was related with an early proposed single-table database structure for the server side data model. The duplicate geometries's data consumed a significant amount of storage, RAM and bandwidth. Next prototypes solved this normalizing the geometries information on the database.
 
-The second identified limitation is relate with the number of polygons that *Leaflet* display simultaneously. Test show a significant performance drop when working over 3000 polygons. There is a series of proposed alternatives to deal with this:
-- Migrate to the next *Leaflet* version once available for production. *Leaflet* v1 is the major library update, who significantly improves performance, specially when working with polygons.
+The second identified limitation is relate with the number of polygons that *Leaflet* can handle simultaneously. Test show a significant performance drop when working over 3000 polygons. There is a series of proposed alternatives to deal with this:
+- Migrate to the next *Leaflet* version once available for production. *Leaflet* v1 is a major library update, who significantly improves performance, specially when working with polygons.
 - Reduce geometries complexity on the server-side using the *PostGIS*'s simplify function. This function reduces geometries's complexity using the *Douglas-Peucker* algorithm.
 - Implement a semantic zoom to reduce the number of simultaneously-displayed polygons.
 
@@ -233,6 +233,9 @@ Users valued the tool but evidence the necessity of:
 - Implement a sync side by side view to compare two data-sets.
 
 # Future Work
+The user test made, give valuable insights on the future work on *LapsoCarte*. From the user experience perspective, a descriptive statistics table and support graphics are needed in order to analyze and contextualize data. A synchronized side-by-side visualization would help experts to observe correlations evolution on multiple-variable data sets. Performance issues must be solved in order to visualise data sets involving over a thousand polygons.
+
+It would be interesting to implement a logger module to save the analysis session, so it could be recreated. Another useful feature to add would be a MEDET query builder. Finally the application should have an authentication layer to access the visualization.
 
 # References
 - Benjamin Bach, Pierre Dragicevic, Daniel Archambault, Christophe Hurter, Sheelagh Carpendale. *A Review of Temporal Data Visualizations Based on Space-Time Cube Operations*. Eurographics Conference on Visualization, Jun 2014, Swansea, Wales, United Kingdom. 2014. [https://hal.inria.fr/hal-01006140]

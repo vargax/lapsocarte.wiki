@@ -14,8 +14,4 @@
   1. Generic Schelling Model
   1. VENSIM MARS Simulation
 1. **[Future Work](LapsoCarte#future-work)**
-  1. Security
-  1. MEDET
-  1. Logger
-  1. Real Time Collaboration
 1. **[References](LapsoCarte#references)**
