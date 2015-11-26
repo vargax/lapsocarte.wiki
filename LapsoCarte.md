@@ -233,9 +233,9 @@ Users valued the tool but evidence the need of:
 - Implement a sync side by side view to compare two data-sets.
 
 # Future Work
-The user tests presented above, Generic Schelling Model and VENSIM MARS Simulation, give valuable insights on the future development of *LapsoCarte*. From the user experience perspective, a descriptive statistics table and support graphics are needed in order to analyze and contextualize data. A synchronized side-by-side visualization would help experts to observe correlations evolution on multiple-variable data sets. Performance issues must be solved in order to visualise data sets involving over a thousand polygons.
+The user tests presented above, Generic Schelling Model and VENSIM MARS Simulation, give valuable insights on the future development of *LapsoCarte*. From the user experience perspective, a descriptive statistics table and support graphics are needed in order to analyze and contextualize data. A synchronized side-by-side visualization would help experts to observe correlations evolution on multiple-variable data sets. Performance issues must be solved in order to visualize data sets involving over a thousand polygons.
 
-It would be interesting to implement a logger module to save the analysis session, so it could be recreated. Another useful feature to add would be a MEDET query builder. Finally the application should have an authentication layer to access the visualization.
+It would be interesting to implement a logger module to save the analysis session, so it could be recreated. Another useful feature to add would be a MEDET query builder. Finally, the application should have an authentication layer to access the visualization.
 
 # References
 - Benjamin Bach, Pierre Dragicevic, Daniel Archambault, Christophe Hurter, Sheelagh Carpendale. *A Review of Temporal Data Visualizations Based on Space-Time Cube Operations*. Eurographics Conference on Visualization, Jun 2014, Swansea, Wales, United Kingdom. 2014. [https://hal.inria.fr/hal-01006140]
