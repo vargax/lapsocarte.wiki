@@ -1,6 +1,6 @@
 1. **[Introduction](LapsoCarte#introduction)**
   1. Background
-1. **[Data Model](LapsoCarte#dimensions)**
+1. **[Dimensions](LapsoCarte#dimensions)**
   1. Server side data model
   1. Client side data model
   1. Drivers
